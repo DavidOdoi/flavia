@@ -8,14 +8,15 @@ const tools = [
   { slug: "1rm", title: "One-Rep Max", description: "Estimate your heaviest single lift and plan your training loads.", icon: Dumbbell, color: "blue" },
 ];
 
-const benchPress = {
-  slug: "bench-press-calculator", title: "Bench Press Calculator",
-  description: "Estimate your bench max, compare formulas, and calculate balanced plate loads.", icon: Dumbbell, color: "violet",
-};
+const directoryTools = [
+  ...tools,
+  { slug: "bench-press-calculator", title: "Bench Press Calculator", description: "Estimate your bench max, compare formulas, and calculate balanced plate loads.", icon: Dumbbell, color: "violet" },
+  { slug: "body-fat-percentage-calculator", title: "Body Fat Percentage Calculator", description: "Compare waist- and BMI-based body composition estimates.", icon: Activity, color: "mint" },
+];
 
-export function CalculatorCards({ includeBenchPress = false }: { includeBenchPress?: boolean }) {
+export function CalculatorCards({ directory = false }: { directory?: boolean }) {
   return <div className="tool-grid">
-    {(includeBenchPress ? [...tools, benchPress] : tools).map(({ slug, title, description, icon: Icon, color }) => (
+    {(directory ? directoryTools : tools).map(({ slug, title, description, icon: Icon, color }) => (
       <Link key={slug} href={`/calculators/${slug}`} className="tool-card">
         <span className={`tool-icon ${color}`}><Icon size={24} strokeWidth={1.8} /></span>
         <ArrowUpRight className="card-arrow" size={20} aria-hidden="true" />

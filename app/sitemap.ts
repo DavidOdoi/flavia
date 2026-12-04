@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/", "/about", "/terms-of-service", "/privacy-policy", "/calculators", "/calculators/chipotle-calorie-calculator",
     "/calculators/bench-press-calculator",
+    "/calculators/body-fat-percentage-calculator",
     ...CALCULATORS.map(({ slug }) => `/calculators/${slug}`),
     ...Object.entries(sections).flatMap(([section, { articles }]) =>
       [`/${section}`, ...articles.map(({ id }) => `/${section}/${id}`)],
