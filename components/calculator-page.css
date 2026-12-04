@@ -22,3 +22,11 @@
 .estimate-actions button:disabled { opacity: 0.55; cursor: default; }
 .calculator-content .field-control select { font-size: var(--size-body); text-overflow: ellipsis; }
 .calculator-content .result-value { overflow-wrap: anywhere; }
+
+.restaurant-builder select { appearance: auto; padding-right: 12px; }
+.restaurant-order { display: grid; gap: 8px; margin: 18px 0; padding: 0; list-style: none; }
+.restaurant-order li { border-top: 1px solid var(--line); padding-top: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.restaurant-order li span { flex: 1 1 110px; }
+.restaurant-order li small { display: block; color: var(--muted); }
+.restaurant-order li :is(select, button) { border: 1px solid var(--line); border-radius: 7px; background: #fbf9fd; padding: 6px; color: var(--ink); }
+.restaurant-comparison { margin-top: 16px; }

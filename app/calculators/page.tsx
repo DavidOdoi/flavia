@@ -20,6 +20,12 @@ export default function Calculators() {
           <h3>Chipotle Calorie Calculator</h3>
           <p>Build your order and see calories, protein, carbs, fat, fiber, and sodium.</p>
         </Link>
+        <Link href="/calculators/chick-fil-a-nutrition-calculator" className="tool-card">
+          <span className="tool-icon peach"><Utensils size={23} strokeWidth={1.8} /></span>
+          <ArrowUpRight className="card-arrow" size={20} aria-hidden="true" />
+          <h3>Chick-fil-A Nutrition Calculator</h3>
+          <p>Build and compare orders using published nutrition for selected Chick-fil-A items.</p>
+        </Link>
       </div>
     </section>
   </div>;

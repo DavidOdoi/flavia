@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/calculators/vo2-max-calculator",
     "/calculators/heart-rate-zone-calculator",
     "/calculators/steps-to-calories-calculator",
+    "/calculators/chick-fil-a-nutrition-calculator",
     ...CALCULATORS.map(({ slug }) => `/calculators/${slug}`),
     ...Object.entries(sections).flatMap(([section, { articles }]) =>
       [`/${section}`, ...articles.map(({ id }) => `/${section}/${id}`)],
