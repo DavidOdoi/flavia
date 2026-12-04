@@ -21,6 +21,7 @@ const directoryTools = [
   { slug: "dental-implant-cost-calculator", title: "Dental Implant Cost Calculator", description: "Estimate treatment costs, insurance contributions, and monthly payments.", icon: Activity, color: "peach" },
   { slug: "vo2-max-calculator", title: "VO2 Max Calculator", description: "Estimate aerobic fitness using heart rate, walking, or running test data.", icon: Activity, color: "mint" },
   { slug: "heart-rate-zone-calculator", title: "Heart Rate Zone Calculator", description: "Estimate five training zones using maximum heart rate or heart rate reserve.", icon: Activity, color: "mint" },
+  { slug: "steps-to-calories-calculator", title: "Steps to Calories Calculator", description: "Estimate walking distance, active calories, and total calories from your step count.", icon: Flame, color: "mint" },
 ];
 
 export function CalculatorCards({ directory = false }: { directory?: boolean }) {
