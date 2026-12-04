@@ -18,8 +18,8 @@ export default function AboutPage() {
   return <div className="shell about-page">
     <section className="about-hero" aria-labelledby="about-title">
       <div className="about-intro">
-        <p className="eyebrow">FOUNDER OF FLAVIA WELLNESS</p>
-        <h1 id="about-title">MEET<br /> <em>DR. FLAVIA.</em></h1>
+        <p className="eyebrow">Founder of Flavia Wellness</p>
+        <h1 id="about-title">Meet<br /> <em>Dr. Flavia.</em></h1>
         <p>Dr. Flavia founded Flavia Wellness to make fitness and nutrition information easier to put into practice.</p>
         <Link className="button button-primary" href="/calculators">Explore fitness tools <ArrowUpRight size={18} /></Link>
       </div>
@@ -32,14 +32,14 @@ export default function AboutPage() {
       </figure>
     </section>
     <section className="about-mission" aria-labelledby="about-mission-title">
-      <h2 id="about-mission-title">FITNESS THAT FITS YOUR LIFE.</h2>
+      <h2 id="about-mission-title">Fitness That Fits Your Life.</h2>
       <div>
         <p>Dr. Flavia built this site around everyday questions. How much should I eat to fuel my training? What can I do with the equipment I have? Which features matter when I’m buying gear?</p>
         <p>Flavia Wellness brings the tools and guides for those decisions together. Our calculators explain the formulas behind their estimates, our workouts give you a weekly schedule, and our buying guides help you compare the details that matter to you.</p>
       </div>
     </section>
     <section className="about-resources" aria-labelledby="about-resources-title">
-      <div className="section-heading"><h2 id="about-resources-title">WHERE TO START.</h2></div>
+      <div className="section-heading"><h2 id="about-resources-title">Where to Start.</h2></div>
       <div className="tool-grid">
         {resources.map(({ href, title, description, icon: Icon }) => <Link className="tool-card" href={href} key={href}>
           <span className="tool-icon violet"><Icon size={23} strokeWidth={1.8} /></span>

@@ -42,7 +42,7 @@ function NutritionSummary({ result }: { result: Results }) {
   const labels = ["Protein", "Carbs", "Fat"];
 
   return <>
-    <p className="eyebrow">ESTIMATED MEAL TOTAL</p>
+    <p className="eyebrow">Estimated Meal Total</p>
     <p className="chipotle-calories">{number.format(totals.calories)} <span>kcal</span></p>
     <dl className="chipotle-nutrients">
       {nutrients.slice(0, 5).map(([label, value]) => <div key={label}>

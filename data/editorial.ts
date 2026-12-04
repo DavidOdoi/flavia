@@ -78,21 +78,21 @@ const buyingAdvice: Record<string, Pick<Article, "title" | "summary" | "points" 
 
 export const sections = {
   workouts: {
-    name: "Workouts", label: "TRAINING PLANS", title: "FIND YOUR WORKOUT.",
+    name: "Workouts", label: "Training Plans", title: "Find Your Workout.",
     description: "Choose a plan by experience, schedule, and equipment, then follow the weekly sessions.",
     articles: WORKOUT_PLANS.map((plan): Article => ({
       ...plan, tags: [plan.level, plan.duration, plan.frequency], heading: "Weekly schedule", ...workoutSchedules[plan.id],
     })),
   },
   nutrition: {
-    name: "Nutrition", label: "NUTRITION GUIDES", title: "FUEL YOUR TRAINING.",
+    name: "Nutrition", label: "Nutrition Guides", title: "Fuel Your Training.",
     description: "Practical ways to plan meals and make your nutrition targets easier to follow.",
     articles: NUTRITION_GUIDES.map((guide): Article => ({
       ...guide, tags: [guide.category, guide.readTime], heading: "How to get started", ...nutritionDetails[guide.id],
     })),
   },
   reviews: {
-    name: "Reviews", label: "FITNESS BUYING GUIDES", title: "CHOOSE GEAR THAT FITS.",
+    name: "Reviews", label: "Fitness Buying Guides", title: "Choose Gear That Fits.",
     description: "Compare what matters in equipment, supplements, and tools for tracking progress.",
     articles: PRODUCT_REVIEWS.map((review): Article => ({
       id: review.id, image: review.image, tags: [review.category], heading: "What to compare", ...buyingAdvice[review.id],

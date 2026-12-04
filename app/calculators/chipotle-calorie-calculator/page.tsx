@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -61,6 +62,10 @@ export default function ChipotleCalorieCalculator() {
         <li aria-current="page">Chipotle Calorie Calculator</li></ol>
     </nav>
     <h1>Chipotle Calorie Calculator</h1>
+    <div className="chipotle-featured">
+      <Image src="/images/chipotle-burrito-bowl.webp" alt="Chicken burrito bowl with rice, black beans, peppers, lettuce, and tomato salsa"
+        fill preload sizes="(max-width: 720px) calc(100vw - 32px), 1280px" />
+    </div>
     <div className="chipotle-intro"><Markdown skipHtml>{chipotleIntroduction}</Markdown></div>
     <MealBuilder />
     <article className="chipotle-article">

@@ -25,8 +25,8 @@ export default function Home() {
         <Image src="/images/flavia-hero.webp" alt="" fill preload sizes="(max-width: 720px) 100vw, 1280px" className="hero-image" />
         <div className="hero-shade" />
         <div className="hero-content">
-          <p className="hero-kicker"><Asterisk size={16} strokeWidth={2.5} /> THE FLAVIA WELLNESS HUB</p>
-          <h1 id="hero-title">STRONGER<br /><em>STARTS HERE.</em></h1>
+          <p className="hero-kicker"><Asterisk size={16} strokeWidth={2.5} /> The Flavia Wellness Hub</p>
+          <h1 id="hero-title">Stronger<br /><em>Starts Here.</em></h1>
           <p className="hero-description">Know your numbers, find a workout that fits, and build habits you can stick with.</p>
           <div className="hero-actions">
             <Link className="button button-lavender" href="/calculators/tdee">Find my calories <ArrowUpRight size={19} /></Link>
@@ -36,7 +36,7 @@ export default function Home() {
         <a href="#tools" className="hero-down" aria-label="Jump to fitness calculators"><ArrowDown size={20} /></a>
       </section>
       <nav className="quick-nav" aria-label="Explore Flavia">
-        <span>QUICK LINKS</span>
+        <span>Quick Links</span>
         <Link href="/calculators"><Flame size={17} /> Fitness tools</Link>
         <Link href="/workouts"><Dumbbell size={17} /> Workout plans</Link>
         <Link href="/nutrition"><Salad size={17} /> Nutrition guides</Link>
@@ -44,14 +44,14 @@ export default function Home() {
       </nav>
       <section id="tools" className="home-section" aria-labelledby="tools-title">
         <div className="section-heading">
-          <div><p className="eyebrow">FREE FITNESS TOOLS</p><h2 id="tools-title">KNOW YOUR NUMBERS.</h2></div>
+          <div><p className="eyebrow">Free Fitness Tools</p><h2 id="tools-title">Know Your Numbers.</h2></div>
           <Link className="text-link" href="/calculators">All calculators <ArrowUpRight size={17} /></Link>
         </div>
         <CalculatorCards />
       </section>
       <section id="reviews" className="home-section" aria-labelledby="reviews-title">
         <div className="section-heading">
-          <div><p className="eyebrow">GEAR &amp; SUPPLEMENTS</p><h2 id="reviews-title">REVIEWS &amp; BEST PICKS.</h2></div>
+          <div><p className="eyebrow">Gear &amp; Supplements</p><h2 id="reviews-title">Reviews &amp; Best Picks.</h2></div>
           <Link className="text-link" href="/reviews">All reviews <ArrowUpRight size={17} /></Link>
         </div>
         <div className="editorial-grid">
@@ -66,7 +66,7 @@ export default function Home() {
       </section>
       <section className="home-section home-editorial" aria-labelledby="library-title">
         <div className="section-heading">
-          <div><p className="eyebrow">THE FLAVIA LIBRARY</p><h2 id="library-title">FIND YOUR NEXT STEP.</h2></div>
+          <div><p className="eyebrow">The Flavia Library</p><h2 id="library-title">Find Your Next Step.</h2></div>
         </div>
         <div className="editorial-grid">
           {categories.map((item) => <Link href={item.href} className="editorial-card" key={item.href}>
@@ -77,7 +77,7 @@ export default function Home() {
       </section>
     </div>
     <section className="closing">
-      <div className="shell closing-inner"><div><p className="eyebrow">DAILY CALORIE CALCULATOR</p><h2>WHAT FUELS YOUR DAY?</h2></div>
+      <div className="shell closing-inner"><div><p className="eyebrow">Daily Calorie Calculator</p><h2>What Fuels Your Day?</h2></div>
         <Link className="button button-primary" href="/calculators/tdee">Calculate my calories <ArrowUpRight size={18} /></Link>
       </div>
     </section>
