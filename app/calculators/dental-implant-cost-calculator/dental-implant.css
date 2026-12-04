@@ -1,0 +1,38 @@
+.dental-calculator { display: grid; gap: 14px; }
+.dental-toolbar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.dental-calculator .panel { min-width: 0; }
+.dental-note { color: var(--muted); font-size: var(--size-small); margin-block: 6px 10px; }
+.dental-note:empty { display: none; }
+.dental-control { display: block; }
+.dental-control :is(input, select) { padding-right: 9px; }
+.dental-control select { appearance: auto; }
+.dental-check { display: flex; gap: 8px; align-items: start; margin-block: 12px; font-weight: 600; }
+.dental-check input { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 4px; accent-color: var(--purple); }
+.dental-line { border-top: 1px solid var(--line); padding-block: 9px; }
+.dental-line-name { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; }
+.dental-line-name .field { flex: 1; min-width: 0; }
+.dental-line-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 6px 10px; margin-top: 5px; }
+.dental-line-fields .field label { font-size: var(--size-small); }
+.dental-line-fields .field-control :is(input, select) { font-size: var(--size-body); }
+.dental-action { color: var(--purple-dark); background: #fff; border-color: #d8caed; min-height: 40px; padding-inline: 10px; }
+.dental-action:hover { background: #f4edff; }
+.dental-optional, .dental-schedule { border-top: 1px solid var(--line); padding-block: 8px; }
+.dental-optional summary, .dental-schedule summary { cursor: pointer; font-weight: 700; }
+.dental-adjustments, .dental-financing, .dental-export { margin-top: 12px; }
+.dental-results { position: sticky; top: 12px; }
+.dental-results .result-breakdown dd { overflow-wrap: anywhere; min-width: 0; }
+.dental-copy { width: 100%; min-height: 75px; font: inherit; }
+.dental-mobile-total { display: none; }
+
+@media (max-width: 850px) {
+  .dental-layout { grid-template-columns: 1fr; }
+  .dental-results { position: static; }
+  .dental-mobile-total { display: flex; flex-wrap: wrap; gap: 5px 10px; align-items: center; padding: 8px 11px; border-radius: 9px; background: #f1eaff; font-size: var(--size-small); }
+  .dental-mobile-total strong { font-size: var(--size-calculator); }
+}
+@media print {
+  body:has(.dental-calculator) :is(.site-header, .site-footer, .skip-link, .calculator-breadcrumb, .calculator-intro, .calculator-article, .dental-toolbar, .dental-inputs, .dental-copy, .dental-status, .dental-mobile-total) { display: none; }
+  body:has(.dental-calculator) { background: white; color: black; }
+  .dental-calculator .calculator-layout { display: block; }
+  .dental-results { position: static; margin-top: 12px; background: #fff; }
+}

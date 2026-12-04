@@ -18,6 +18,7 @@ const directoryTools = [
     description: "Calculate your waist-to-height ratio and compare it with the Army’s numerical threshold.", icon: Activity, color: "mint",
   },
   { slug: "body-surface-area-calculator", title: "Body Surface Area Calculator", description: "Estimate body surface area and compare four formulas.", icon: Activity, color: "mint" },
+  { slug: "dental-implant-cost-calculator", title: "Dental Implant Cost Calculator", description: "Estimate treatment costs, insurance contributions, and monthly payments.", icon: Activity, color: "peach" },
 ];
 
 export function CalculatorCards({ directory = false }: { directory?: boolean }) {

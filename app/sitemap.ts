@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/calculators/basal-metabolic-rate-calculator",
     "/calculators/army-body-fat-calculator",
     "/calculators/body-surface-area-calculator",
+    "/calculators/dental-implant-cost-calculator",
     ...CALCULATORS.map(({ slug }) => `/calculators/${slug}`),
     ...Object.entries(sections).flatMap(([section, { articles }]) =>
       [`/${section}`, ...articles.map(({ id }) => `/${section}/${id}`)],
