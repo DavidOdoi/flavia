@@ -1,0 +1,22 @@
+.bsa-calculator .panel { min-width: 0; }
+.bsa-calculator .form-heading { margin-bottom: 8px; }
+.bsa-note { color: var(--muted); font-size: var(--size-small); margin-block: 6px 10px; }
+.bsa-note:empty { display: none; }
+.bsa-fields { margin-top: 15px; }
+.bsa-fields .field-control :is(input, select) { padding-right: 9px; }
+.bsa-fields .field-control select { appearance: auto; }
+.bsa-equivalents { margin-bottom: 12px; }
+.bsa-action { color: var(--purple-dark); background: #fff; border-color: #d8caed; min-height: 40px; padding-inline: 10px; }
+.bsa-action:hover { background: #f4edff; }
+.bsa-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.bsa-copy { width: 100%; min-height: 75px; font: inherit; }
+.bsa-breakdown, .bsa-reference { margin-top: 12px; }
+.bsa-breakdown summary, .bsa-reference summary { cursor: pointer; font-weight: 700; }
+.bsa-breakdown p { margin-top: 6px; overflow-wrap: anywhere; }
+
+@media print {
+  body:has(.bsa-calculator) :is(.site-header, .site-footer, .skip-link, .calculator-breadcrumb, .calculator-intro, .calculator-article, .bsa-inputs, .bsa-actions, .bsa-related, .bsa-copy, .bsa-status, .bsa-reference) { display: none; }
+  body:has(.bsa-calculator) { background: #fff; color: #000; }
+  .bsa-calculator .calculator-layout { display: block; }
+  .bsa-results { margin-top: 16px; background: #fff; }
+}

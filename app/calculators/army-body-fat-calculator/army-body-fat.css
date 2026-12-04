@@ -1,0 +1,21 @@
+.army-ratio-tool .panel { min-width: 0; }
+.army-note { color: var(--muted); font-size: var(--size-small); margin-block: 6px 10px; }
+.army-note:empty { display: none; }
+.army-unit-field { margin-block: 14px; }
+.army-ratio-tool .field-control :is(input, select) { padding-right: 9px; }
+.army-unit-field select { appearance: auto; }
+.army-ratio-tool .result-breakdown dd { overflow-wrap: anywhere; min-width: 0; }
+.army-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.army-action { color: var(--purple-dark); background: #fff; border-color: #d8caed; min-height: 40px; padding-inline: 10px; margin-top: 10px; }
+.army-action:hover { background: #f4edff; }
+.army-copy { width: 100%; min-height: 75px; font: inherit; }
+.army-breakdown { border-top: 1px solid #dcd0ef; padding-top: 8px; }
+.army-breakdown summary { cursor: pointer; font-weight: 700; }
+.army-breakdown p { margin-top: 6px; }
+
+@media print {
+  body:has(.army-ratio-tool) :is(.site-header, .site-footer, .skip-link, .calculator-breadcrumb, .calculator-intro, .calculator-article, .army-inputs, .army-actions, .army-related, .army-status, .army-copy) { display: none; }
+  body:has(.army-ratio-tool) { background: #fff; color: #000; }
+  .army-ratio-tool .calculator-layout { display: block; }
+  .army-results { margin-top: 16px; background: #fff; }
+}

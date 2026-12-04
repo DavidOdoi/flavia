@@ -13,6 +13,11 @@ const directoryTools = [
   { slug: "bench-press-calculator", title: "Bench Press Calculator", description: "Estimate your bench max, compare formulas, and calculate balanced plate loads.", icon: Dumbbell, color: "violet" },
   { slug: "body-fat-percentage-calculator", title: "Body Fat Percentage Calculator", description: "Compare waist- and BMI-based body composition estimates.", icon: Activity, color: "mint" },
   { slug: "basal-metabolic-rate-calculator", title: "Basal Metabolic Rate Calculator", description: "Compare two estimates of energy expenditure at rest.", icon: Flame, color: "peach" },
+  {
+    slug: "army-body-fat-calculator", title: "Army Body Fat Calculator",
+    description: "Calculate your waist-to-height ratio and compare it with the Army’s numerical threshold.", icon: Activity, color: "mint",
+  },
+  { slug: "body-surface-area-calculator", title: "Body Surface Area Calculator", description: "Estimate body surface area and compare four formulas.", icon: Activity, color: "mint" },
 ];
 
 export function CalculatorCards({ directory = false }: { directory?: boolean }) {
