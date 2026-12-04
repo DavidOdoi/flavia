@@ -28,7 +28,7 @@ export default function AboutPage() {
           <Image src="/images/about-portrait.webp" alt="Illustration of a smiling Black woman in a plum blazer"
             fill preload sizes="(max-width: 720px) 100vw, 45vw" />
         </div>
-        <figcaption>AI-generated portrait of a fictional person</figcaption>
+        <figcaption>Illustrative portrait</figcaption>
       </figure>
     </section>
     <section className="about-mission" aria-labelledby="about-mission-title">
