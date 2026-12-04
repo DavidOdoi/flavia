@@ -20,6 +20,7 @@ const directoryTools = [
   { slug: "body-surface-area-calculator", title: "Body Surface Area Calculator", description: "Estimate body surface area and compare four formulas.", icon: Activity, color: "mint" },
   { slug: "dental-implant-cost-calculator", title: "Dental Implant Cost Calculator", description: "Estimate treatment costs, insurance contributions, and monthly payments.", icon: Activity, color: "peach" },
   { slug: "vo2-max-calculator", title: "VO2 Max Calculator", description: "Estimate aerobic fitness using heart rate, walking, or running test data.", icon: Activity, color: "mint" },
+  { slug: "heart-rate-zone-calculator", title: "Heart Rate Zone Calculator", description: "Estimate five training zones using maximum heart rate or heart rate reserve.", icon: Activity, color: "mint" },
 ];
 
 export function CalculatorCards({ directory = false }: { directory?: boolean }) {

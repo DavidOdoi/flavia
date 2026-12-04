@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/calculators/body-surface-area-calculator",
     "/calculators/dental-implant-cost-calculator",
     "/calculators/vo2-max-calculator",
+    "/calculators/heart-rate-zone-calculator",
     ...CALCULATORS.map(({ slug }) => `/calculators/${slug}`),
     ...Object.entries(sections).flatMap(([section, { articles }]) =>
       [`/${section}`, ...articles.map(({ id }) => `/${section}/${id}`)],
