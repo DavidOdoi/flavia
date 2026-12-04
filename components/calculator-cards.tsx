@@ -23,6 +23,7 @@ const directoryTools = [
   { slug: "heart-rate-zone-calculator", title: "Heart Rate Zone Calculator", description: "Estimate five training zones using maximum heart rate or heart rate reserve.", icon: Activity, color: "mint" },
   { slug: "steps-to-calories-calculator", title: "Steps to Calories Calculator", description: "Estimate walking distance, active calories, and total calories from your step count.", icon: Flame, color: "mint" },
   { slug: "dots-calculator", title: "DOTS Calculator", description: "Calculate and compare powerlifting scores using body weight and lifting totals.", icon: Dumbbell, color: "mint" },
+  { slug: "implantation-calculator", title: "Implantation Calculator", description: "Estimate an implantation window from an ovulation date or a predictable cycle.", icon: Activity, color: "mint" },
 ];
 
 export function CalculatorCards({ directory = false }: { directory?: boolean }) {
