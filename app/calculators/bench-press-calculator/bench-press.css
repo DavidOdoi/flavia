@@ -1,0 +1,27 @@
+.bench-calculator { display: grid; gap: 15px; }
+.bench-calculator .panel { min-width: 0; }
+.bench-note { color: var(--muted); font-size: var(--size-small); margin-top: 6px; }
+.bench-field { display: grid; align-content: start; gap: 4px; font-weight: 600; }
+.bench-field :is(input, select) { min-width: 0; width: 100%; min-height: 49px; border: 1px solid #dcd2e7; border-radius: 7px; padding-inline: 9px; color: var(--ink); background: #fbf9fd; font-size: var(--size-calculator); font-weight: 700; }
+.bench-field [aria-invalid="true"] { border-color: #b52b51; }
+.bench-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.bench-actions .button, .bench-reset { color: var(--purple-dark); background: #fff; border-color: #d8caed; min-height: 42px; padding-inline: 10px; }
+.bench-actions .button:hover, .bench-reset:hover { background: #f4edff; }
+.bench-actions button:disabled { opacity: .65; cursor: default; }
+.bench-reset { margin-top: 15px; }
+.bench-copy { width: 100%; min-height: 75px; margin-top: 6px; font: inherit; }
+.bench-custom { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 14px; margin-top: 13px; }
+.bench-custom output { color: var(--purple-dark); font-size: var(--size-calculator); font-weight: 700; padding-block: 6px; }
+.bench-percentages dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr)); gap: 6px; margin: 12px 0 0; }
+.bench-percentages dl div { padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; }
+.bench-percentages dt { font-size: var(--size-small); color: var(--muted); }
+.bench-percentages dd { margin: 0; font-weight: 700; font-size: var(--size-calculator); }
+.bench-details summary { cursor: pointer; font-size: var(--size-h2); font-weight: 700; line-height: 1.15; }
+.bench-plates { margin-top: 13px; }
+.bench-plates .field-grid { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
+.bench-stock { margin: 15px 0; padding: 0; border: 0; min-inline-size: 0; }
+.bench-stock legend { font-weight: 700; margin-bottom: 6px; }
+.bench-stock > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(90px, 100%), 1fr)); gap: 7px; }
+.bench-stock .bench-field { font-size: var(--size-small); }
+.bench-plate-results { margin-top: 14px; padding: 10px; border-radius: 8px; background: #f1eaff; }
+.bench-method { margin-top: 0; }

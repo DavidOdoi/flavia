@@ -1,12 +1,5 @@
-.chipotle-page { padding-top: 28px; }
-.chipotle-breadcrumb { margin-bottom: 14px; font-size: var(--size-small); color: var(--muted); font-weight: 600; }
-.chipotle-breadcrumb ol { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; padding: 0; list-style: none; }
-.chipotle-breadcrumb li + li::before { content: "/"; color: #897e97; margin-right: 8px; }
-.chipotle-breadcrumb a, .chipotle-page p a { color: var(--purple-dark); text-decoration: underline; text-underline-offset: 3px; }
 .chipotle-featured { position: relative; height: clamp(145px, 18vw, 230px); margin-top: 14px; border-radius: 14px; overflow: hidden; background: #e7deed; }
 .chipotle-featured img { object-fit: cover; object-position: center 46%; }
-.chipotle-intro { max-width: 82ch; margin-block: 13px 22px; color: var(--muted); }
-.chipotle-intro p + p { margin-top: 6px; }
 
 .chipotle-builder { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; align-items: start; }
 .chipotle-controls, .chipotle-results, .chipotle-comparison { min-width: 0; }
@@ -62,17 +55,6 @@
 .chipotle-notice:not(:empty) { margin-top: 6px; }
 .chipotle-copy { width: 100%; min-height: 64px; margin-top: 6px; font: inherit; }
 .chipotle-comparison { grid-column: 1 / -1; }
-.chipotle-table { overflow-x: auto; max-width: 100%; margin: 7px 0 10px; }
-.chipotle-table table { width: 100%; border-collapse: collapse; text-align: left; font-size: var(--size-small); }
-.chipotle-table :is(th, td) { padding: 7px 9px; border-bottom: 1px solid var(--line); }
-.chipotle-table thead { color: var(--purple-dark); background: #f3ecff; }
-.chipotle-table caption { text-align: left; color: var(--muted); padding-bottom: 6px; }
-.chipotle-article { max-width: 83ch; margin-top: 36px; }
-.chipotle-article h2 { font-family: var(--display); margin: 29px 0 10px; }
-.chipotle-article h3 { margin: 16px 0 5px; }
-.chipotle-article p, .chipotle-article li { color: var(--muted); }
-.chipotle-article p + p { margin-top: 8px; }
-.chipotle-article table { min-width: 280px; }
 
 @media (max-width: 950px) {
   .chipotle-builder { grid-template-columns: 1fr; }

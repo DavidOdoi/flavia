@@ -10,7 +10,7 @@ export default function Calculators() {
     <p className="eyebrow">Free Fitness Tools</p>
     <h1>Fitness Calculators</h1>
     <p className="page-intro">Estimate the numbers that can guide your training and nutrition. Choose a calculator to get started.</p>
-    <CalculatorCards />
+    <CalculatorCards includeBenchPress />
     <section className="home-section" aria-labelledby="restaurant-calculators">
       <div className="section-heading"><h2 id="restaurant-calculators">Restaurant Nutrition Calculators</h2></div>
       <div className="tool-grid">

@@ -8,9 +8,14 @@ const tools = [
   { slug: "1rm", title: "One-Rep Max", description: "Estimate your heaviest single lift and plan your training loads.", icon: Dumbbell, color: "blue" },
 ];
 
-export function CalculatorCards() {
+const benchPress = {
+  slug: "bench-press-calculator", title: "Bench Press Calculator",
+  description: "Estimate your bench max, compare formulas, and calculate balanced plate loads.", icon: Dumbbell, color: "violet",
+};
+
+export function CalculatorCards({ includeBenchPress = false }: { includeBenchPress?: boolean }) {
   return <div className="tool-grid">
-    {tools.map(({ slug, title, description, icon: Icon, color }) => (
+    {(includeBenchPress ? [...tools, benchPress] : tools).map(({ slug, title, description, icon: Icon, color }) => (
       <Link key={slug} href={`/calculators/${slug}`} className="tool-card">
         <span className={`tool-icon ${color}`}><Icon size={24} strokeWidth={1.8} /></span>
         <ArrowUpRight className="card-arrow" size={20} aria-hidden="true" />

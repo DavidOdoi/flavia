@@ -23,7 +23,7 @@ function nutrientRows({ totals, sodiumDv }: Results) {
 function Comparison({ meal, saved }: { meal: Meal; saved: Meal }) {
   const current = nutrientRows(calculateMeal(meal));
   const reference = nutrientRows(calculateMeal(saved));
-  return <div className="chipotle-table">
+  return <div className="calculator-table">
     <table>
       <caption>Saved meal compared with your current meal</caption>
       <thead><tr><th scope="col">Nutrient</th><th scope="col">Saved: {mealTypes[saved.type].name}</th><th scope="col">Current: {mealTypes[meal.type].name}</th></tr></thead>
@@ -61,7 +61,7 @@ function NutritionSummary({ result }: { result: Results }) {
     </div>}
     <details className="chipotle-details">
       <summary>Ingredient breakdown &amp; Daily Values</summary>
-      {rows.length > 0 ? <div className="chipotle-table" tabIndex={0} role="region" aria-label="Ingredient nutrition breakdown">
+      {rows.length > 0 ? <div className="calculator-table" tabIndex={0} role="region" aria-label="Ingredient nutrition breakdown">
         <table>
           <caption>{calories[1]} across {rows.length} selected ingredients</caption>
           <thead><tr>{["Ingredient", "Servings", "kcal", "Protein (g)", "Carbs (g)", "Fat (g)", "Fiber (g)", "Sodium (mg)"].map((label) => <th scope="col" key={label}>{label}</th>)}</tr></thead>
