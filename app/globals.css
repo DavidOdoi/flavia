@@ -96,10 +96,18 @@ p, h1, h2, h3 { margin: 0; }
 
 .site-footer { background: #21182d; color: #fff; }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 36px 29px; }
-.footer-inner p { color: #e0d7e9; font-size: 12px; margin-top: 11px; }
+.footer-inner p { max-width: 29ch; color: #e0d7e9; font-size: 12px; margin-top: 11px; }
 .footer-inner nav { display: flex; flex-wrap: wrap; gap: 21px; font-size: 13px; font-weight: 710; }
-.footer-inner nav a:hover, .footer-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.site-footer nav a:hover, .footer-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .footer-link { display: inline-flex; align-items: center; gap: 7px; color: #dac8ff; font-size: 13px; font-weight: 790; }
+.footer-details { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 22px; border-top: 1px solid #51445e; padding-block: 22px; }
+.footer-details h2, .footer-disclosures h2 { color: #dac8ff; font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+.footer-details ul { list-style: none; margin: 0; padding: 0; }
+.footer-details a { display: inline-block; padding-block: 2px; color: #fff; font-size: 13px; font-weight: 710; }
+.footer-details p, .footer-disclosures p { color: #e0d7e9; font-size: 12px; }
+.footer-editorial p { max-width: 46ch; }
+.footer-disclosures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding-bottom: 22px; }
+.footer-disclosures section { border: 1px solid #51445e; border-radius: 9px; padding: 13px 15px; }
 .footer-note { border-top: 1px solid #51445e; color: #c8bacf; font-size: 11px; padding-block: 14px 19px; }
 
 .inner-page { min-height: 58vh; padding-block: 54px 82px; }
@@ -197,6 +205,9 @@ p, h1, h2, h3 { margin: 0; }
   .editorial-grid, .calculator-layout, .article-grid { grid-template-columns: 1fr; }
   .closing-inner, .footer-inner { flex-direction: column; align-items: start; }
   .footer-inner { gap: 17px; }
+  .footer-details { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+  .footer-editorial { grid-column: 1 / -1; }
+  .footer-disclosures { grid-template-columns: 1fr; gap: 9px; }
   .inner-page { padding-block: 35px 50px; }
 }
 
