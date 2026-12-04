@@ -17,3 +17,8 @@
 .calculator-article p, .calculator-article li { color: var(--muted); }
 .calculator-article p + p { margin-top: 8px; }
 .calculator-article table { min-width: 280px; }
+
+.estimate-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.estimate-actions button:disabled { opacity: 0.55; cursor: default; }
+.calculator-content .field-control select { font-size: var(--size-body); text-overflow: ellipsis; }
+.calculator-content .result-value { overflow-wrap: anywhere; }
