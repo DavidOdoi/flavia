@@ -62,7 +62,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <p>Flavia Wellness calculators, workout plans, and nutrition guides are for general education. Consult a qualified healthcare provider for medical advice, diagnosis, or treatment and before starting a new fitness or nutrition program.</p>
           </section>
         </div>
-        <div className="shell footer-note">© {new Date().getFullYear()} Flavia Wellness</div>
+        <div className="shell footer-note">
+          <span>© {new Date().getFullYear()} Flavia Wellness</span>
+          <nav aria-label="About and policies">
+            <Link href="/about">About</Link>
+            <Link href="/terms-of-service">Terms of Service</Link>
+            <Link href="/privacy-policy">Privacy Policy</Link>
+          </nav>
+        </div>
       </footer>
     </body>
   </html>;
