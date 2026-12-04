@@ -1,0 +1,8 @@
+.calculator-layout:has(.testing-explanation) > .panel { min-width: 0; }
+.testing-explanation, .testing-timeline, .testing-guidance { margin-top: 16px; }
+.testing-explanation summary { cursor: pointer; font-weight: 600; }
+.testing-guidance p { margin-top: 8px; }
+.testing-timeline ol { list-style: none; border-left: 2px solid var(--line); margin: 10px 0 0 5px; padding: 0 0 0 14px; }
+.testing-timeline li { position: relative; padding-bottom: 8px; font-size: var(--size-small); }
+.testing-timeline li::before { content: ""; position: absolute; height: 8px; width: 8px; top: 5px; left: -19px; border-radius: 50%; background: var(--purple-dark); }
+.testing-timeline li span, .testing-timeline li strong { display: block; }

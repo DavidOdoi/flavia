@@ -27,6 +27,7 @@ const directoryTools = [
   { slug: "bmi-calculator-for-seniors", title: "BMI Calculator for Seniors", description: "Calculate adult BMI with guidance on interpreting it at age 65 and older.", icon: Activity, color: "mint" },
   { slug: "cycling-calories-calculator", title: "Cycling Calories Calculator", description: "Estimate active and total calories for outdoor, indoor, and electric bike rides.", icon: Flame, color: "mint" },
   { slug: "max-squat-calculator", title: "Max Squat Calculator", description: "Estimate your squat one-rep max, compare formulas, and calculate balanced plate loads.", icon: Dumbbell, color: "mint" },
+  { slug: "pregnancy-test-timing-calculator", title: "Pregnancy Test Timing Calculator", description: "Find a testing reference date from your cycle, estimated ovulation, or the most recent unprotected intercourse.", icon: Activity, color: "mint" },
 ];
 
 export function CalculatorCards({ directory = false }: { directory?: boolean }) {
