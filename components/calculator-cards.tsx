@@ -25,6 +25,7 @@ const directoryTools = [
   { slug: "dots-calculator", title: "DOTS Calculator", description: "Calculate and compare powerlifting scores using body weight and lifting totals.", icon: Dumbbell, color: "mint" },
   { slug: "implantation-calculator", title: "Implantation Calculator", description: "Estimate an implantation window from an ovulation date or a predictable cycle.", icon: Activity, color: "mint" },
   { slug: "bmi-calculator-for-seniors", title: "BMI Calculator for Seniors", description: "Calculate adult BMI with guidance on interpreting it at age 65 and older.", icon: Activity, color: "mint" },
+  { slug: "cycling-calories-calculator", title: "Cycling Calories Calculator", description: "Estimate active and total calories for outdoor, indoor, and electric bike rides.", icon: Flame, color: "mint" },
 ];
 
 export function CalculatorCards({ directory = false }: { directory?: boolean }) {

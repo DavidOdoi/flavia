@@ -1,3 +1,5 @@
+import { activityEnergy } from "./activity-energy";
+
 export const walkingPresets = [
   { mph: 2, met: 2.8, code: "17152" },
   { mph: 2.5, met: 3, code: "17170" },
@@ -11,6 +13,5 @@ export function walkingEnergy(steps: number, kg: number, stepMeters: number, mph
   const km = steps * stepMeters / 1000;
   const miles = steps * stepMeters / 1609.344;
   const minutes = miles / mph * 60;
-  const resting = 3.5 * kg / 200 * minutes;
-  return { km, miles, minutes, resting, active: resting * (met - 1), total: resting * met };
+  return { km, miles, minutes, ...activityEnergy(kg, minutes, met) };
 }
