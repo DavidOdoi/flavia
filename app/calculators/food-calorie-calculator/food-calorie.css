@@ -1,0 +1,12 @@
+.food-calculator > .panel, .food-field { min-width: 0; }
+.food-field .field-control { display: block; margin-top: 5px; }
+.food-field input { padding-right: 11px; }
+.food-entry-area { margin-top: 18px; }
+.food-matches, .food-entries { list-style: none; margin: 12px 0; padding: 0; }
+.food-matches li, .food-entries li { border-top: 1px solid var(--line); padding-block: 12px; overflow-wrap: anywhere; }
+.food-matches li { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.food-matches small { display: block; color: var(--muted); }
+.food-entries .field-grid { margin-top: 8px; }
+.food-calculator .result-panel li { overflow-wrap: anywhere; }
+.food-macro-track { display: block; width: 68px; height: 5px; border-radius: 5px; background: #fff; margin-top: 4px; overflow: hidden; }
+.food-macro-track span { display: block; height: 100%; background: var(--purple-dark); }
