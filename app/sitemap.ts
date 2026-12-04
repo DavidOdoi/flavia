@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/calculators/qdoba-nutrition-calculator",
     "/calculators/bmi-calculator-for-seniors",
     "/calculators/cycling-calories-calculator",
+    "/calculators/max-squat-calculator",
     ...CALCULATORS.map(({ slug }) => `/calculators/${slug}`),
     ...Object.entries(sections).flatMap(([section, { articles }]) =>
       [`/${section}`, ...articles.map(({ id }) => `/${section}/${id}`)],
