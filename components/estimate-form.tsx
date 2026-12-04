@@ -22,13 +22,14 @@ export const format = (value: number, digits = 0) => value.toLocaleString("en-US
   minimumFractionDigits: digits, maximumFractionDigits: digits,
 });
 
-export function EstimateForm({ initial, fields, calculate, description, children, change, csv = true }: {
+export function EstimateForm({ initial, fields, calculate, description, children, resultDetails, change, csv = true }: {
   initial: Values;
   fields: (values: Values) => Field[];
   calculate: (values: Values) => Calculation;
   description?: string;
   csv?: boolean;
   children?: (values: Values) => ReactNode;
+  resultDetails?: (values: Values, ready: boolean) => ReactNode;
   change?: (values: Values, id: string, value: string) => Values;
 }) {
   const [values, setValues] = useState(initial);
@@ -99,6 +100,7 @@ export function EstimateForm({ initial, fields, calculate, description, children
           </dl>}
           {result.note && <p>{result.note}</p>}
         </>}
+        {resultDetails?.(values, ready)}
       </section>
     </div>
   </>;

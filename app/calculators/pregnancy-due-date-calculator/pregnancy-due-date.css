@@ -1,0 +1,11 @@
+.calculator-layout:has(.due-date-timeline) > .panel { min-width: 0; }
+.due-date-timeline { margin-top: 20px; }
+.due-date-timeline summary { cursor: pointer; font-weight: 600; }
+.due-date-trimesters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; list-style: none; padding: 0; margin: 10px 0; }
+.due-date-trimesters li { border: 1px solid var(--line); border-radius: 8px; padding: 7px 5px; background: #fff; font-size: var(--size-small); }
+.due-date-trimesters li[aria-current="step"] { background: var(--purple-dark); color: #fff; }
+.due-date-trimesters span { display: block; }
+.due-date-warning { margin-top: 14px; }
+@media (max-width: 380px) {
+  .due-date-trimesters { grid-template-columns: 1fr; }
+}
