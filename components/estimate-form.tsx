@@ -2,6 +2,7 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
+import { downloadCalculatorCsv } from "./calculator-download";
 
 export type Values = Record<string, string>;
 export type Field = {
@@ -21,11 +22,12 @@ export const format = (value: number, digits = 0) => value.toLocaleString("en-US
   minimumFractionDigits: digits, maximumFractionDigits: digits,
 });
 
-export function EstimateForm({ initial, fields, calculate, description, children, change }: {
+export function EstimateForm({ initial, fields, calculate, description, children, change, csv = true }: {
   initial: Values;
   fields: (values: Values) => Field[];
   calculate: (values: Values) => Calculation;
   description?: string;
+  csv?: boolean;
   children?: (values: Values) => ReactNode;
   change?: (values: Values, id: string, value: string) => Values;
 }) {
@@ -42,7 +44,8 @@ export function EstimateForm({ initial, fields, calculate, description, children
       (field.max !== undefined && number > Number(field.max)) || (field.step === 1 && !Number.isInteger(number));
   });
   const result = invalid ? { error: `Enter a valid value for ${invalid.label.toLowerCase()}.` } : calculate(values);
-  const ready = !("error" in result);
+  const rows: [string, string][] = "error" in result ? [] : [[result.label, result.value], ...(result.rows ?? [])];
+  const ready = rows.length > 0;
 
   function update(key: string, value: string) {
     setValues((previous) => change ? change(previous, key, value) : { ...previous, [key]: value });
@@ -50,8 +53,7 @@ export function EstimateForm({ initial, fields, calculate, description, children
   }
 
   async function copy() {
-    if ("error" in result) return;
-    const lines = [[result.label, result.value], ...(result.rows ?? [])].map(([label, value]) => `${label}: ${value}`);
+    const lines = rows.map(([label, value]) => `${label}: ${value}`);
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
       setCopyStatus("Copied to clipboard.");
@@ -61,7 +63,7 @@ export function EstimateForm({ initial, fields, calculate, description, children
   }
 
   return <>
-    <div className="calculator-layout">
+    <div className="calculator-layout printable-calculator">
       <section className="panel" aria-label="Calculator inputs">
         {description && <p>{description}</p>}
         <div className="field-grid">
@@ -83,6 +85,8 @@ export function EstimateForm({ initial, fields, calculate, description, children
         <div className="estimate-actions">
           <button type="button" className="button button-outline" onClick={() => { setValues(initial); setCopyStatus(""); }}>Reset</button>
           <button type="button" className="button button-outline" disabled={!ready} onClick={copy}>Copy result</button>
+          {csv && <button type="button" className="button button-outline" disabled={!ready} onClick={() => downloadCalculatorCsv(rows)}>Download CSV</button>}
+          <button type="button" className="button button-outline" disabled={!ready} onClick={() => window.print()}>Print summary</button>
         </div>
         <small role="status">{copyStatus}</small>
       </section>

@@ -1,3 +1,301 @@
-export const introduction = "Our free DOTS calculator helps you calculate your bodyweight-adjusted powerlifting score using your squat, bench press and deadlift results.\n\nWhether you compete in powerlifting competitions or track your strength training progress, DOTS provides a mathematical way to compare lifting totals across different body weights.\n\nEnter your body weight, select the applicable competition category and provide your individual lifts or combined powerlifting total. The calculator automatically generates your DOTS score using the established scoring coefficients.\n\nYou can also compare two lifting performances and calculate the total corresponding to a selected DOTS score.";
+export const introduction = `Our free DOTS calculator helps you calculate your bodyweight-adjusted powerlifting score using your squat, bench press and deadlift results.
 
-export const article = "## How to Use This Calculator\n\nCalculating your DOTS score requires only a few measurements.\n\n### Step 1: Select your measurement system\n\nChoose kilograms or pounds.\n\nAlthough the DOTS equation uses kilograms internally, the calculator automatically converts imperial measurements into the required units.\n\n### Step 2: Select your competition category\n\nChoose the men's or women's scoring coefficients.\n\nThe DOTS formula uses different mathematical coefficients for these competition categories.\n\nSelect the category applicable to the performance you are evaluating.\n\n### Step 3: Enter your body weight\n\nEnter your recorded body weight.\n\nWhen analyzing a competition performance, use your official competition weigh-in measurement rather than your current everyday weight.\n\n### Step 4: Enter your lifting results\n\nYou can enter your individual squat, bench press and deadlift results or provide your combined powerlifting total directly.\n\nFor competition comparisons, enter the best successful attempt from each lift during the same competition.\n\n### Step 5: Review your DOTS score\n\nThe calculator displays your DOTS score, combined lifting total, scoring coefficient and total-to-bodyweight ratio.\n\nYou can also open the comparison mode to evaluate another performance using the same scoring system.\n\n## What Is a DOTS Score?\n\nDOTS is a mathematical scoring system used to compare powerlifting performances while accounting for differences in body weight.\n\nPowerlifting competitions are organized into weight categories because body size can influence absolute lifting performance.\n\nFor example, one athlete might lift a combined total of 500 kilograms while another lifts 600 kilograms. Comparing only their totals does not account for differences in their body weights.\n\nDOTS applies a bodyweight-dependent coefficient to each athlete's total.\n\nThe resulting score provides another way to compare performances across weight categories.\n\nCompetition databases such as [OpenPowerlifting](https://www.openpowerlifting.org/) provide powerlifting results and bodyweight-adjusted scores for performance analysis.\n\nA DOTS score is a mathematical competition measurement rather than an assessment of overall health, athletic ability or personal worth.\n\n## How Does the DOTS Calculator Work?\n\nThe calculator first determines your combined powerlifting total.\n\n**Powerlifting total = Squat + Bench press + Deadlift**\n\nNext, it calculates a coefficient using your body weight and the applicable scoring constants.\n\nThe formula is:\n\n**DOTS = (500 × Total lifted) ÷ (a × BW⁴ + b × BW³ + c × BW² + d × BW + e)**\n\nBW represents body weight in kilograms, while a, b, c, d and e represent the category-specific coefficients.\n\nThe calculation uses a fourth-degree polynomial rather than simply dividing lifting performance by body weight.\n\nThe [OpenPowerlifting project](https://gitlab.com/openpowerlifting/opl) provides an open-source implementation of powerlifting scoring systems.\n\nOur calculator follows the published DOTS coefficient approach and performs all necessary measurement conversions automatically.\n\n## DOTS Formula Coefficients\n\nThe men's and women's equations use different mathematical constants.\n\n| Coefficient | Men's category | Women's category |\n| ----------- | -------------- | ---------------- |\n| a           | −0.0000010930  | −0.0000010706    |\n| b           | 0.0007391293   | 0.0005158568     |\n| c           | −0.1918759221  | −0.1126655495    |\n| d           | 24.0900756     | 13.6175032       |\n| e           | −307.75076     | −57.96288        |\n\nThese coefficients must be entered in the correct order for the equation to produce the intended result.\n\nThe scoring formula also uses defined bodyweight boundaries.\n\nThe men's equation uses a scoring bodyweight range of 40 to 210 kilograms, while the women's equation uses 40 to 150 kilograms.\n\nIf an entered bodyweight falls outside the supported range, the calculator uses the nearest boundary weight when determining the scoring coefficient.\n\nThe actual entered bodyweight remains visible, and the calculator identifies when a boundary substitution has occurred.\n\n## DOTS Score Calculation Example\n\nConsider a hypothetical powerlifter competing in the men's category.\n\n| Measurement | Value  |\n| ----------- | ------ |\n| Body weight | 83 kg  |\n| Squat       | 220 kg |\n| Bench press | 140 kg |\n| Deadlift    | 240 kg |\n\nFirst, calculate the powerlifting total:\n\n220 + 140 + 240 = 600 kg.\n\nNext, substitute the body weight into the men's DOTS polynomial.\n\nThe resulting coefficient is approximately 0.6751.\n\nMultiply the lifting total by that coefficient:\n\n600 × 0.6751 = approximately 405.05 DOTS points when calculated using full internal precision.\n\nThe calculator performs the complete polynomial calculation automatically.\n\nIt does not round the intermediate coefficient before calculating the final result.\n\n## DOTS Score Reference Chart\n\nThe following examples illustrate how different lifting totals affect DOTS at a fixed bodyweight of 80 kilograms using the men's scoring coefficients.\n\n| Powerlifting total | Approximate DOTS score |\n| ------------------ | ---------------------- |\n| 300 kg             | 206.86                 |\n| 400 kg             | 275.82                 |\n| 500 kg             | 344.77                 |\n| 600 kg             | 413.73                 |\n| 700 kg             | 482.68                 |\n| 800 kg             | 551.63                 |\n\nThese examples demonstrate the mathematical relationship between lifting total and DOTS when body weight remains unchanged.\n\nThey do not represent required competition standards or recommended lifting targets.\n\nIndividual competition rankings depend on the actual results, divisions and scoring rules applicable to a particular event.\n\n## What Is a Good DOTS Score?\n\nThere is no universal DOTS score that defines a good powerlifting performance for every athlete.\n\nA meaningful comparison depends on several factors, including:\n\n- Competition category.\n- Age division.\n- Equipment category.\n- Training and competition experience.\n- Competition organization.\n- Whether the performance was recorded in an official competition.\n\nRather than relying on arbitrary beginner, intermediate or elite classifications, compare your results with relevant competition records.\n\nThe [OpenPowerlifting rankings database](https://www.openpowerlifting.org/rankings) provides a useful starting point for exploring documented performances.\n\nWhen making comparisons, select appropriate filters so that the results represent athletes competing under reasonably comparable circumstances.\n\nA recreational lifter does not need to achieve a particular DOTS score to benefit from strength training.\n\n## DOTS vs. Wilks vs. IPF GL Points\n\nSeveral mathematical scoring systems have been developed to compare powerlifting performances across bodyweight categories.\n\nDOTS, Wilks and IPF GL points are among the commonly encountered systems.\n\n### DOTS\n\nDOTS uses a fourth-degree polynomial with separate men's and women's coefficients.\n\nIt is commonly encountered in powerlifting performance databases and competitions that adopt this scoring method.\n\n### Wilks\n\nThe original Wilks formula uses a different polynomial and coefficient dataset.\n\nAlthough both formulas adjust lifting totals according to bodyweight, their numerical results are not directly interchangeable.\n\n### IPF GL points\n\nIPF GL points represent a separate scoring methodology used by the International Powerlifting Federation for applicable competition comparisons.\n\nThe [IPF's official rules and technical information](https://www.powerlifting.sport/rules/codes/info/ipf-formula) provide information about its scoring system.\n\n| Scoring system | Main purpose                                             |\n| -------------- | -------------------------------------------------------- |\n| DOTS           | Bodyweight-adjusted powerlifting performance comparisons |\n| Wilks          | Alternative historical bodyweight-adjusted scoring       |\n| IPF GL points  | Comparisons under the applicable IPF scoring framework   |\n\nA score of 400 under one formula should not automatically be interpreted as equivalent to 400 under another.\n\nBefore entering a competition, confirm which scoring system its organizer uses.\n\n## How to Calculate Your Powerlifting Total\n\nA standard three-lift powerlifting total combines the best successful squat, bench press and deadlift performed during a competition.\n\nConsider this example:\n\n| Lift        | Best successful attempt |\n| ----------- | ----------------------- |\n| Squat       | 200 kg                  |\n| Bench press | 120 kg                  |\n| Deadlift    | 230 kg                  |\n| Total       | 550 kg                  |\n\nFor official competition totals, unsuccessful attempts do not contribute to the result.\n\nThe [International Powerlifting Federation's technical rules](https://www.powerlifting.sport/rules/codes/info/technical-rules) explain how competition lifts are judged and recorded.\n\nGym performances can also be entered into our calculator for informal comparisons.\n\nHowever, a combined total assembled from separate personal records is not necessarily equivalent to a competition total recorded during one event.\n\nThe calculator allows you to distinguish between competition results and informal training results.\n\n## How Body Weight Affects DOTS\n\nBody weight affects the coefficient used to calculate DOTS.\n\nWhen two athletes lift identical totals but have different body weights, their DOTS scores can differ.\n\nHowever, the relationship is not a simple weight-to-strength ratio.\n\nThe polynomial accounts for bodyweight using a nonlinear mathematical relationship.\n\nThis is why dividing your lifting total by your body weight will not reproduce your DOTS score.\n\nChanges in an athlete's body weight may also affect their lifting performance, recovery and training circumstances.\n\nFor that reason, a mathematical scoring advantage at a different bodyweight should not be interpreted as a recommendation to lose or gain weight.\n\nOur calculator does not provide weight-cutting instructions or suggest changing body weight to maximize a competition score.\n\n## How to Calculate a Total From a DOTS Score\n\nThe reverse DOTS calculation allows you to determine the mathematical lifting total corresponding to a selected score.\n\nInstead of entering your lifting total, you enter your bodyweight, competition category and a hypothetical DOTS value.\n\nThe calculator rearranges the equation:\n\n**Total lifted = DOTS score ÷ DOTS coefficient**\n\nFor example, suppose the scoring coefficient is 0.70.\n\nA hypothetical score of 350 corresponds to a lifting total of:\n\n350 ÷ 0.70 = 500 kg.\n\nThis is a mathematical conversion rather than a training prescription.\n\nIt does not determine whether a particular lifting total is achievable or safe for an individual athlete.\n\n## How Accurate Is the DOTS Calculator?\n\nThe calculator accurately applies the documented mathematical scoring equation when valid inputs and coefficients are supplied.\n\nHowever, discrepancies between calculators can occur for several reasons.\n\nOne tool may round the bodyweight before performing the calculation. Another may use an approximate conversion from pounds to kilograms.\n\nSome calculators may also apply different bodyweight boundary conventions or display fewer decimal places.\n\nOur calculator keeps full internal precision and uses the exact conversion of 0.45359237 kilograms per pound.\n\nFor official rankings or competition awards, the organizer's scoring implementation remains authoritative.\n\nThe calculator cannot verify whether a lift meets official competition standards or whether a submitted performance is eligible for a particular ranking.\n\n## Frequently Asked Questions\n\n### Can I calculate DOTS using pounds instead of kilograms?\n\nYes. Enter your bodyweight and lifting results in pounds. The calculator converts those measurements into kilograms before applying the DOTS formula, producing the same score as equivalent metric measurements.\n\n### Does DOTS include age?\n\nThe standard DOTS equation does not include age as a direct mathematical input. Age divisions and age-adjusted scoring systems are separate competition considerations that depend on the relevant organization's rules.\n\n### Is DOTS the same as Wilks?\n\nNo. DOTS and Wilks both calculate bodyweight-adjusted powerlifting scores, but they use different mathematical formulas and coefficients. Their resulting point values are not directly interchangeable.\n\n## Conclusion\n\nThe DOTS calculator provides a straightforward way to calculate bodyweight-adjusted powerlifting scores using your bodyweight and lifting total.\n\nBy supporting individual lift inputs, automatic unit conversions, transparent formulas and performance comparisons, the calculator makes it easier to understand how DOTS scoring works.\n\nUse your results as an informative performance reference, and always consult the applicable competition rules when calculating official rankings or awards.";
+Whether you compete in powerlifting competitions or track your strength training progress, DOTS provides a mathematical way to compare lifting totals across different body weights.
+
+Enter your body weight, select the applicable competition category and provide your individual lifts or combined powerlifting total. The calculator automatically generates your DOTS score using the established scoring coefficients.
+
+You can also compare two lifting performances and calculate the total corresponding to a selected DOTS score.`;
+
+export const article = `## How to Use This Calculator
+
+Calculating your DOTS score requires only a few measurements.
+
+### Step 1: Select your measurement system
+
+Choose kilograms or pounds.
+
+Although the DOTS equation uses kilograms internally, the calculator automatically converts imperial measurements into the required units.
+
+### Step 2: Select your competition category
+
+Choose the men's or women's scoring coefficients.
+
+The DOTS formula uses different mathematical coefficients for these competition categories.
+
+Select the category applicable to the performance you are evaluating.
+
+### Step 3: Enter your body weight
+
+Enter your recorded body weight.
+
+When analyzing a competition performance, use your official competition weigh-in measurement rather than your current everyday weight.
+
+### Step 4: Enter your lifting results
+
+You can enter your individual squat, bench press and deadlift results or provide your combined powerlifting total directly.
+
+For competition comparisons, enter the best successful attempt from each lift during the same competition.
+
+### Step 5: Review your DOTS score
+
+The calculator displays your DOTS score, combined lifting total, scoring coefficient and total-to-bodyweight ratio.
+
+You can also open the comparison mode to evaluate another performance using the same scoring system.
+
+## What Is a DOTS Score?
+
+DOTS is a mathematical scoring system used to compare powerlifting performances while accounting for differences in body weight.
+
+Powerlifting competitions are organized into weight categories because body size can influence absolute lifting performance.
+
+For example, one athlete might lift a combined total of 500 kilograms while another lifts 600 kilograms. Comparing only their totals does not account for differences in their body weights.
+
+DOTS applies a bodyweight-dependent coefficient to each athlete's total.
+
+The resulting score provides another way to compare performances across weight categories.
+
+Competition databases such as [OpenPowerlifting](https://www.openpowerlifting.org/) provide powerlifting results and bodyweight-adjusted scores for performance analysis.
+
+A DOTS score is a mathematical competition measurement rather than an assessment of overall health, athletic ability or personal worth.
+
+## How Does the DOTS Calculator Work?
+
+The calculator first determines your combined powerlifting total.
+
+**Powerlifting total = Squat + Bench press + Deadlift**
+
+Next, it calculates a coefficient using your body weight and the applicable scoring constants.
+
+The formula is:
+
+**DOTS = (500 × Total lifted) ÷ (a × BW⁴ + b × BW³ + c × BW² + d × BW + e)**
+
+BW represents body weight in kilograms, while a, b, c, d and e represent the category-specific coefficients.
+
+The calculation uses a fourth-degree polynomial rather than simply dividing lifting performance by body weight.
+
+The [OpenPowerlifting project](https://gitlab.com/openpowerlifting/opl) provides an open-source implementation of powerlifting scoring systems.
+
+Our calculator follows the published DOTS coefficient approach and performs all necessary measurement conversions automatically.
+
+## DOTS Formula Coefficients
+
+The men's and women's equations use different mathematical constants.
+
+| Coefficient | Men's category | Women's category |
+| ----------- | -------------- | ---------------- |
+| a           | −0.0000010930  | −0.0000010706    |
+| b           | 0.0007391293   | 0.0005158568     |
+| c           | −0.1918759221  | −0.1126655495    |
+| d           | 24.0900756     | 13.6175032       |
+| e           | −307.75076     | −57.96288        |
+
+These coefficients must be entered in the correct order for the equation to produce the intended result.
+
+The scoring formula also uses defined bodyweight boundaries.
+
+The men's equation uses a scoring bodyweight range of 40 to 210 kilograms, while the women's equation uses 40 to 150 kilograms.
+
+If an entered bodyweight falls outside the supported range, the calculator uses the nearest boundary weight when determining the scoring coefficient.
+
+The actual entered bodyweight remains visible, and the calculator identifies when a boundary substitution has occurred.
+
+## DOTS Score Calculation Example
+
+Consider a hypothetical powerlifter competing in the men's category.
+
+| Measurement | Value  |
+| ----------- | ------ |
+| Body weight | 83 kg  |
+| Squat       | 220 kg |
+| Bench press | 140 kg |
+| Deadlift    | 240 kg |
+
+First, calculate the powerlifting total:
+
+220 + 140 + 240 = 600 kg.
+
+Next, substitute the body weight into the men's DOTS polynomial.
+
+The resulting coefficient is approximately 0.6751.
+
+Multiply the lifting total by that coefficient:
+
+600 × 0.6751 = approximately 405.05 DOTS points when calculated using full internal precision.
+
+The calculator performs the complete polynomial calculation automatically.
+
+It does not round the intermediate coefficient before calculating the final result.
+
+## DOTS Score Reference Chart
+
+The following examples illustrate how different lifting totals affect DOTS at a fixed bodyweight of 80 kilograms using the men's scoring coefficients.
+
+| Powerlifting total | Approximate DOTS score |
+| ------------------ | ---------------------- |
+| 300 kg             | 206.86                 |
+| 400 kg             | 275.82                 |
+| 500 kg             | 344.77                 |
+| 600 kg             | 413.73                 |
+| 700 kg             | 482.68                 |
+| 800 kg             | 551.63                 |
+
+These examples demonstrate the mathematical relationship between lifting total and DOTS when body weight remains unchanged.
+
+They do not represent required competition standards or recommended lifting targets.
+
+Individual competition rankings depend on the actual results, divisions and scoring rules applicable to a particular event.
+
+## What Is a Good DOTS Score?
+
+There is no universal DOTS score that defines a good powerlifting performance for every athlete.
+
+A meaningful comparison depends on several factors, including:
+
+- Competition category.
+- Age division.
+- Equipment category.
+- Training and competition experience.
+- Competition organization.
+- Whether the performance was recorded in an official competition.
+
+Rather than relying on arbitrary beginner, intermediate or elite classifications, compare your results with relevant competition records.
+
+The [OpenPowerlifting rankings database](https://www.openpowerlifting.org/rankings) provides a useful starting point for exploring documented performances.
+
+When making comparisons, select appropriate filters so that the results represent athletes competing under reasonably comparable circumstances.
+
+A recreational lifter does not need to achieve a particular DOTS score to benefit from strength training.
+
+## DOTS vs. Wilks vs. IPF GL Points
+
+Several mathematical scoring systems have been developed to compare powerlifting performances across bodyweight categories.
+
+DOTS, Wilks and IPF GL points are among the commonly encountered systems.
+
+### DOTS
+
+DOTS uses a fourth-degree polynomial with separate men's and women's coefficients.
+
+It is commonly encountered in powerlifting performance databases and competitions that adopt this scoring method.
+
+### Wilks
+
+The original Wilks formula uses a different polynomial and coefficient dataset.
+
+Although both formulas adjust lifting totals according to bodyweight, their numerical results are not directly interchangeable.
+
+### IPF GL points
+
+IPF GL points represent a separate scoring methodology used by the International Powerlifting Federation for applicable competition comparisons.
+
+The [IPF's official rules and technical information](https://www.powerlifting.sport/rules/codes/info/ipf-formula) provide information about its scoring system.
+
+| Scoring system | Main purpose                                             |
+| -------------- | -------------------------------------------------------- |
+| DOTS           | Bodyweight-adjusted powerlifting performance comparisons |
+| Wilks          | Alternative historical bodyweight-adjusted scoring       |
+| IPF GL points  | Comparisons under the applicable IPF scoring framework   |
+
+A score of 400 under one formula should not automatically be interpreted as equivalent to 400 under another.
+
+Before entering a competition, confirm which scoring system its organizer uses.
+
+## How to Calculate Your Powerlifting Total
+
+A standard three-lift powerlifting total combines the best successful squat, bench press and deadlift performed during a competition.
+
+Consider this example:
+
+| Lift        | Best successful attempt |
+| ----------- | ----------------------- |
+| Squat       | 200 kg                  |
+| Bench press | 120 kg                  |
+| Deadlift    | 230 kg                  |
+| Total       | 550 kg                  |
+
+For official competition totals, unsuccessful attempts do not contribute to the result.
+
+The [International Powerlifting Federation's technical rules](https://www.powerlifting.sport/rules/codes/info/technical-rules) explain how competition lifts are judged and recorded.
+
+Gym performances can also be entered into our calculator for informal comparisons.
+
+However, a combined total assembled from separate personal records is not necessarily equivalent to a competition total recorded during one event.
+
+The calculator allows you to distinguish between competition results and informal training results.
+
+## How Body Weight Affects DOTS
+
+Body weight affects the coefficient used to calculate DOTS.
+
+When two athletes lift identical totals but have different body weights, their DOTS scores can differ.
+
+However, the relationship is not a simple weight-to-strength ratio.
+
+The polynomial accounts for bodyweight using a nonlinear mathematical relationship.
+
+This is why dividing your lifting total by your body weight will not reproduce your DOTS score.
+
+Changes in an athlete's body weight may also affect their lifting performance, recovery and training circumstances.
+
+For that reason, a mathematical scoring advantage at a different bodyweight should not be interpreted as a recommendation to lose or gain weight.
+
+Our calculator does not provide weight-cutting instructions or suggest changing body weight to maximize a competition score.
+
+## How to Calculate a Total From a DOTS Score
+
+The reverse DOTS calculation allows you to determine the mathematical lifting total corresponding to a selected score.
+
+Instead of entering your lifting total, you enter your bodyweight, competition category and a hypothetical DOTS value.
+
+The calculator rearranges the equation:
+
+**Total lifted = DOTS score ÷ DOTS coefficient**
+
+For example, suppose the scoring coefficient is 0.70.
+
+A hypothetical score of 350 corresponds to a lifting total of:
+
+350 ÷ 0.70 = 500 kg.
+
+This is a mathematical conversion rather than a training prescription.
+
+It does not determine whether a particular lifting total is achievable or safe for an individual athlete.
+
+## How Accurate Is the DOTS Calculator?
+
+The calculator accurately applies the documented mathematical scoring equation when valid inputs and coefficients are supplied.
+
+However, discrepancies between calculators can occur for several reasons.
+
+One tool may round the bodyweight before performing the calculation. Another may use an approximate conversion from pounds to kilograms.
+
+Some calculators may also apply different bodyweight boundary conventions or display fewer decimal places.
+
+Our calculator keeps full internal precision and uses the exact conversion of 0.45359237 kilograms per pound.
+
+For official rankings or competition awards, the organizer's scoring implementation remains authoritative.
+
+The calculator cannot verify whether a lift meets official competition standards or whether a submitted performance is eligible for a particular ranking.
+
+## Frequently Asked Questions
+
+### Can I calculate DOTS using pounds instead of kilograms?
+
+Yes. Enter your bodyweight and lifting results in pounds. The calculator converts those measurements into kilograms before applying the DOTS formula, producing the same score as equivalent metric measurements.
+
+### Does DOTS include age?
+
+The standard DOTS equation does not include age as a direct mathematical input. Age divisions and age-adjusted scoring systems are separate competition considerations that depend on the relevant organization's rules.
+
+### Is DOTS the same as Wilks?
+
+No. DOTS and Wilks both calculate bodyweight-adjusted powerlifting scores, but they use different mathematical formulas and coefficients. Their resulting point values are not directly interchangeable.
+
+## Conclusion
+
+The DOTS calculator provides a straightforward way to calculate bodyweight-adjusted powerlifting scores using your bodyweight and lifting total.
+
+By supporting individual lift inputs, automatic unit conversions, transparent formulas and performance comparisons, the calculator makes it easier to understand how DOTS scoring works.
+
+Use your results as an informative performance reference, and always consult the applicable competition rules when calculating official rankings or awards.`;

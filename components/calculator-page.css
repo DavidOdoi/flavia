@@ -30,3 +30,13 @@
 .restaurant-order li small { display: block; color: var(--muted); }
 .restaurant-order li :is(select, button) { border: 1px solid var(--line); border-radius: 7px; background: #fbf9fd; padding: 6px; color: var(--ink); }
 .restaurant-comparison { margin-top: 16px; }
+
+@media print {
+  body:has(.printable-calculator) :is(header, footer, .calculator-breadcrumb, .calculator-article, .calculator-intro) { display: none; }
+  .calculator-content:has(.printable-calculator) { padding-block: 0; }
+  .printable-calculator { display: block; }
+  .printable-calculator > .panel:first-child,
+  .printable-calculator .estimate-actions,
+  .printable-calculator [role="status"] { display: none; }
+  .printable-calculator .result-panel { color: #111; background: #fff; border: 0; padding: 8px 0; }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { downloadCalculatorCsv } from "./calculator-download";
 import { mealTotal, nutrients, type MenuItem, type Nutrient, type Portion } from "@/data/restaurant-nutrition";
 
 type Order = Record<string, number>;
@@ -53,13 +54,17 @@ export function RestaurantBuilder({ menu, source, fractional = false, note }: {
     setStatus("");
   }
 
-  async function copy() {
-    const rows = nutrients.map(([key, label, unit]) => {
+  function summaryRows(): [string, string][] {
+    return nutrients.map(([key, label, unit]) => {
       const total = mealTotal(current, key);
       const result = total.complete ? `${display(total.known)} ${unit}` :
         total.missing.length === current.length ? "Unavailable" : `${display(total.known)} ${unit} known (incomplete)`;
-      return `${label}: ${result}`;
+      return [label, result];
     });
+  }
+
+  async function copy() {
+    const rows = summaryRows().map(([label, value]) => `${label}: ${value}`);
     try {
       await navigator.clipboard.writeText([`Meal ${activeOrder === 0 ? "A" : "B"}`, ...rows].join("\n"));
       setStatus("Copied to clipboard.");
@@ -71,7 +76,7 @@ export function RestaurantBuilder({ menu, source, fractional = false, note }: {
   const missing = [...new Set(current.flatMap(({ item }) =>
     nutrients.some(([key]) => item.nutrition[key] === undefined) ? [item.name] : []))];
 
-  return <div className="calculator-layout restaurant-builder">
+  return <div className="calculator-layout restaurant-builder printable-calculator">
     <section className="panel" aria-label="Build your meal">
       <div className="form-heading">
         <h2>Build your meal</h2>
@@ -131,7 +136,11 @@ export function RestaurantBuilder({ menu, source, fractional = false, note }: {
         <details><summary>Detailed nutrition</summary><dl className="result-breakdown">
           {nutrients.slice(5).map(([key, label, unit]) => <div key={key}><dt>{label}</dt><dd>{amount(current, key, unit)}</dd></div>)}
         </dl>{!!missing.length && <p className="formula">Some values are unavailable for {missing.join(", ")}.</p>}</details>
-        <div className="estimate-actions"><button type="button" className="button button-outline" onClick={copy}>Copy totals</button></div>
+        <div className="estimate-actions">
+          <button type="button" className="button button-outline" onClick={copy}>Copy totals</button>
+          <button type="button" className="button button-outline" onClick={() => downloadCalculatorCsv(summaryRows())}>Download CSV</button>
+          <button type="button" className="button button-outline" onClick={() => window.print()}>Print summary</button>
+        </div>
         <small role="status">{status}</small>
       </>}
       {portions.every((meal) => meal.length) && <details className="restaurant-comparison">

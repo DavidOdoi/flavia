@@ -1,5 +1,6 @@
 "use client";
 
+import { downloadFile } from "@/components/calculator-download";
 import { EstimateForm, type Field, type Values } from "@/components/estimate-form";
 import { addCalendarDays, implantationDates, parseCalendarDate } from "@/data/implantation-dates";
 
@@ -46,9 +47,20 @@ function calculate(values: Values) {
     note: "This window applies only if conception occurred. A pregnancy test gives information about pregnancy. Testing early can produce a false negative." };
 }
 
+function downloadCalendar(window: readonly [Date, Date]) {
+  const date = (value: Date) => value.toISOString().slice(0, 10).replaceAll("-", "");
+  downloadFile("implantation-estimate.ics", [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Flavia Wellness//Implantation Calculator//EN", "BEGIN:VEVENT",
+    `UID:${crypto.randomUUID()}@wellnessbyflavia.com`,
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g, "")}`,
+    `DTSTART;VALUE=DATE:${date(window[0])}`, `DTEND;VALUE=DATE:${date(addCalendarDays(window[1], 1))}`,
+    "SUMMARY:Estimated implantation window", "END:VEVENT", "END:VCALENDAR", "",
+  ].join("\r\n"), "text/calendar;charset=utf-8");
+}
+
 export function Tool() {
   return <>
-    <EstimateForm initial={initial} fields={fields} calculate={calculate}
+    <EstimateForm initial={initial} fields={fields} calculate={calculate} csv={false}
       description="Enter a date to see the estimated 6–12 day window after ovulation. Inputs stay in this browser session.">
       {(values) => {
         const dates = getDates(values);
@@ -56,6 +68,7 @@ export function Tool() {
           <ol start={6}>{Array.from({ length: 7 }, (_, index) => index + 6).map((day) =>
             <li key={day}>{dateFormat.format(addCalendarDays(dates.ovulation, day))}
               {day >= 8 && day <= 10 ? " · commonly observed timing" : ""}</li>)}</ol>
+          <button type="button" className="button button-outline" onClick={() => downloadCalendar(dates.broader)}>Download calendar window</button>
         </details>;
       }}
     </EstimateForm>
