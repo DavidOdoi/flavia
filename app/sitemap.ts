@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/calculators/chick-fil-a-nutrition-calculator",
     "/calculators/dots-calculator",
     "/calculators/implantation-calculator",
+    "/calculators/qdoba-nutrition-calculator",
     ...CALCULATORS.map(({ slug }) => `/calculators/${slug}`),
     ...Object.entries(sections).flatMap(([section, { articles }]) =>
       [`/${section}`, ...articles.map(({ id }) => `/${section}/${id}`)],

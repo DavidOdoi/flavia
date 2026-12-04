@@ -19,3 +19,13 @@ describe("restaurant nutrition totals", () => {
     expect(mealTotal(meal, "protein")).toEqual({ known: 50, complete: false, missing: [sandwich.name] });
   });
 });
+
+describe("Qdoba servings", () => {
+  it("preserves the calories of each published guacamole size", async () => {
+    const { qdobaMenu } = await import("../data/qdoba-menu");
+    const small = qdobaMenu.find(({ name }) => name === "Hand Crafted Guacamole 2 oz")!;
+    const large = qdobaMenu.find(({ name }) => name === "Hand Crafted Guacamole 4 oz")!;
+    expect(large.nutrition.calories).toBe(170);
+    expect(mealTotal([{ item: small, quantity: 2 }], "calories").known).toBe(160);
+  });
+});

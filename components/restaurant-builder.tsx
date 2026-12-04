@@ -5,6 +5,14 @@ import { mealTotal, nutrients, type MenuItem, type Nutrient, type Portion } from
 
 type Order = Record<string, number>;
 const display = (number: number) => number.toLocaleString("en-US", { maximumFractionDigits: 1 });
+
+function difference(a: Portion[], b: Portion[], key: Nutrient, unit: string) {
+  const first = mealTotal(a, key);
+  const second = mealTotal(b, key);
+  if (!first.complete || !second.complete) return "Unavailable";
+  const delta = second.known - first.known;
+  return `${delta > 0 ? "+" : ""}${display(delta)} ${unit}`;
+}
 const portionSteps = Array.from({ length: 20 }, (_, index) => (index + 1) / 2);
 
 function amount(portions: Portion[], nutrient: Nutrient, unit: string) {
@@ -129,9 +137,9 @@ export function RestaurantBuilder({ menu, source, fractional = false, note }: {
       {portions.every((meal) => meal.length) && <details className="restaurant-comparison">
         <summary>Compare Meal A and Meal B</summary>
         <div className="calculator-table" tabIndex={0} role="region" aria-label="Meal comparison">
-          <table><thead><tr><th>Nutrient</th><th>Meal A</th><th>Meal B</th></tr></thead>
+          <table><thead><tr><th>Nutrient</th><th>Meal A</th><th>Meal B</th><th>B − A</th></tr></thead>
             <tbody>{nutrients.map(([key, label, unit]) => <tr key={key}><th scope="row">{label}</th>
-              {portions.map((meal, index) => <td key={index}>{amount(meal, key, unit)}</td>)}</tr>)}</tbody>
+              {portions.map((meal, index) => <td key={index}>{amount(meal, key, unit)}</td>)}<td>{difference(portions[0], portions[1], key, unit)}</td></tr>)}</tbody>
           </table>
         </div>
       </details>}
