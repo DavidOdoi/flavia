@@ -4,7 +4,8 @@ export const nutrients = [
   ["fiber", "Dietary fiber", "g"], ["saturated", "Saturated fat", "g"], ["trans", "Trans fat", "g"],
   ["cholesterol", "Cholesterol", "mg"], ["addedSugar", "Added sugar", "g"], ["potassium", "Potassium", "mg"],
 ] as const;
-export type Nutrient = typeof nutrients[number][0];
+export const caffeine = ["caffeine", "Caffeine", "mg"] as const;
+export type Nutrient = (typeof nutrients[number] | typeof caffeine)[0];
 export type MenuItem = {
   id: string;
   name: string;

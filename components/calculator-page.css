@@ -23,6 +23,7 @@
 .calculator-content .field-control select { font-size: var(--size-body); text-overflow: ellipsis; }
 .calculator-content .result-value { overflow-wrap: anywhere; }
 
+.restaurant-builder > .panel, .restaurant-builder .field { min-width: 0; }
 .restaurant-builder select { appearance: auto; padding-right: 12px; }
 .restaurant-order { display: grid; gap: 8px; margin: 18px 0; padding: 0; list-style: none; }
 .restaurant-order li { border-top: 1px solid var(--line); padding-top: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }

@@ -32,6 +32,12 @@ export default function Calculators() {
           <h3>Qdoba Nutrition Calculator</h3>
           <p>Build custom Qdoba orders or compare nutrition for two meals.</p>
         </Link>
+        <Link href="/calculators/dunkin-nutrition-calculator" className="tool-card">
+          <span className="tool-icon peach"><Utensils size={23} strokeWidth={1.8} /></span>
+          <ArrowUpRight className="card-arrow" size={20} aria-hidden="true" />
+          <h3>Dunkin Nutrition Calculator</h3>
+          <p>Compare calories and available nutrition for selected Dunkin drinks and food.</p>
+        </Link>
       </div>
     </section>
   </div>;

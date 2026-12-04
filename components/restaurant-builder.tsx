@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { downloadCalculatorCsv } from "./calculator-download";
-import { mealTotal, nutrients, type MenuItem, type Nutrient, type Portion } from "@/data/restaurant-nutrition";
+import { caffeine, mealTotal, nutrients, type MenuItem, type Nutrient, type Portion } from "@/data/restaurant-nutrition";
 
 type Order = Record<string, number>;
 const display = (number: number) => number.toLocaleString("en-US", { maximumFractionDigits: 1 });
@@ -23,13 +23,17 @@ function amount(portions: Portion[], nutrient: Nutrient, unit: string) {
   return <span title={missing.join(", ")}>{missing.length === portions.length ? "Unavailable" : `${display(known)} ${unit} known`}<small> · incomplete</small></span>;
 }
 
-export function RestaurantBuilder({ menu, source, fractional = false, note }: {
+export function RestaurantBuilder({ menu, source, fractional = false, note, notice, includeCaffeine = false }: {
   menu: MenuItem[];
   source: string;
   fractional?: boolean;
   note: string;
+  notice?: string;
+  includeCaffeine?: boolean;
 }) {
   const id = useId();
+  const metrics = includeCaffeine ? [...nutrients.slice(0, 5), caffeine, ...nutrients.slice(5)] : nutrients;
+  const primaryCount = includeCaffeine ? 6 : 5;
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [selected, setSelected] = useState("");
@@ -55,7 +59,7 @@ export function RestaurantBuilder({ menu, source, fractional = false, note }: {
   }
 
   function summaryRows(): [string, string][] {
-    return nutrients.map(([key, label, unit]) => {
+    return metrics.map(([key, label, unit]) => {
       const total = mealTotal(current, key);
       const result = total.complete ? `${display(total.known)} ${unit}` :
         total.missing.length === current.length ? "Unavailable" : `${display(total.known)} ${unit} known (incomplete)`;
@@ -74,7 +78,7 @@ export function RestaurantBuilder({ menu, source, fractional = false, note }: {
   }
 
   const missing = [...new Set(current.flatMap(({ item }) =>
-    nutrients.some(([key]) => item.nutrition[key] === undefined) ? [item.name] : []))];
+    metrics.some(([key]) => item.nutrition[key] === undefined) ? [item.name] : []))];
 
   return <div className="calculator-layout restaurant-builder printable-calculator">
     <section className="panel" aria-label="Build your meal">
@@ -85,6 +89,7 @@ export function RestaurantBuilder({ menu, source, fractional = false, note }: {
           <button type="button" aria-pressed={activeOrder === 1} onClick={() => { setActiveOrder(1); setStatus(""); }}>Meal B</button>
         </div>
       </div>
+      {notice && <p className="page-intro">{notice}</p>}
       <div className="field-grid">
         <div className="field">
           <label htmlFor={`${id}-query`}>Search menu</label>
@@ -131,10 +136,10 @@ export function RestaurantBuilder({ menu, source, fractional = false, note }: {
         <p>{current.length ? `${current.length} selected menu item${current.length === 1 ? "" : "s"}` : "Add a menu item to view the totals."}</p>
       </div>
       {!!current.length && <>
-        <dl className="result-breakdown">{nutrients.slice(1, 5).map(([key, label, unit]) =>
+        <dl className="result-breakdown">{metrics.slice(1, primaryCount).map(([key, label, unit]) =>
           <div key={key}><dt>{label}</dt><dd>{amount(current, key, unit)}</dd></div>)}</dl>
         <details><summary>Detailed nutrition</summary><dl className="result-breakdown">
-          {nutrients.slice(5).map(([key, label, unit]) => <div key={key}><dt>{label}</dt><dd>{amount(current, key, unit)}</dd></div>)}
+          {metrics.slice(primaryCount).map(([key, label, unit]) => <div key={key}><dt>{label}</dt><dd>{amount(current, key, unit)}</dd></div>)}
         </dl>{!!missing.length && <p className="formula">Some values are unavailable for {missing.join(", ")}.</p>}</details>
         <div className="estimate-actions">
           <button type="button" className="button button-outline" onClick={copy}>Copy totals</button>
@@ -147,7 +152,7 @@ export function RestaurantBuilder({ menu, source, fractional = false, note }: {
         <summary>Compare Meal A and Meal B</summary>
         <div className="calculator-table" tabIndex={0} role="region" aria-label="Meal comparison">
           <table><thead><tr><th>Nutrient</th><th>Meal A</th><th>Meal B</th><th>B − A</th></tr></thead>
-            <tbody>{nutrients.map(([key, label, unit]) => <tr key={key}><th scope="row">{label}</th>
+            <tbody>{metrics.map(([key, label, unit]) => <tr key={key}><th scope="row">{label}</th>
               {portions.map((meal, index) => <td key={index}>{amount(meal, key, unit)}</td>)}<td>{difference(portions[0], portions[1], key, unit)}</td></tr>)}</tbody>
           </table>
         </div>
