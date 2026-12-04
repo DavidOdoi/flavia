@@ -22,6 +22,7 @@ const directoryTools = [
   { slug: "vo2-max-calculator", title: "VO2 Max Calculator", description: "Estimate aerobic fitness using heart rate, walking, or running test data.", icon: Activity, color: "mint" },
   { slug: "heart-rate-zone-calculator", title: "Heart Rate Zone Calculator", description: "Estimate five training zones using maximum heart rate or heart rate reserve.", icon: Activity, color: "mint" },
   { slug: "steps-to-calories-calculator", title: "Steps to Calories Calculator", description: "Estimate walking distance, active calories, and total calories from your step count.", icon: Flame, color: "mint" },
+  { slug: "dots-calculator", title: "DOTS Calculator", description: "Calculate and compare powerlifting scores using body weight and lifting totals.", icon: Dumbbell, color: "mint" },
 ];
 
 export function CalculatorCards({ directory = false }: { directory?: boolean }) {

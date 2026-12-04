@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/calculators/heart-rate-zone-calculator",
     "/calculators/steps-to-calories-calculator",
     "/calculators/chick-fil-a-nutrition-calculator",
+    "/calculators/dots-calculator",
     ...CALCULATORS.map(({ slug }) => `/calculators/${slug}`),
     ...Object.entries(sections).flatMap(([section, { articles }]) =>
       [`/${section}`, ...articles.map(({ id }) => `/${section}/${id}`)],
