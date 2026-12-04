@@ -1,0 +1,16 @@
+.caffeine-calculator > .panel, .caffeine-field { min-width: 0; }
+.caffeine-calculator .field-grid { margin-top: 15px; }
+.caffeine-calculator .field-control input { padding-right: 11px; }
+.caffeine-calculator .field-error { margin-top: 10px; }
+.caffeine-entries { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 13px; }
+.caffeine-entries li { padding-top: 11px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.caffeine-entry-heading { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
+.caffeine-entry-meta { margin-top: 4px; font-size: var(--size-small); color: var(--muted); }
+.caffeine-remove { min-height: 44px; border: 1px solid var(--line); border-radius: 7px; background: white; color: var(--purple-dark); padding: 4px 8px; }
+.caffeine-bar { display: flex; height: 7px; margin-top: 7px; border-radius: 8px; background: white; overflow: hidden; }
+.caffeine-bar-min { background: var(--purple-dark); }
+.caffeine-bar-range { background: #9680ba; }
+.caffeine-reference { border-top: 1px solid var(--line); margin-top: 17px; padding-top: 14px; }
+@media print {
+  .caffeine-remove { display: none; }
+}
