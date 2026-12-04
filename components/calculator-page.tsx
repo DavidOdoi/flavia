@@ -5,7 +5,7 @@ import remarkGfm from "remark-gfm";
 import { siteUrl } from "@/data/site-url";
 import "./calculator-page.css";
 
-type PageDetails = { path: string; name: string; title: string; description: string };
+type PageDetails = { path: string; name: string; title: string; description: string; externalCalculator?: string };
 
 export function calculatorMetadata({ path, title, description }: PageDetails): Metadata {
   const canonical = siteUrl(path);
@@ -33,22 +33,25 @@ export function CalculatorPage({ details, introduction, article, featured, class
   className?: string;
   children: React.ReactNode;
 }) {
-  const { path, name, title, description } = details;
+  const { path, name, title, description, externalCalculator } = details;
   const canonical = siteUrl(path);
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebPage", "@id": canonical, url: canonical, name: title,
-        description, inLanguage: "en-US", mainEntity: { "@id": canonical + "#calculator" },
+        description, inLanguage: "en-US",
+        ...(externalCalculator
+          ? { relatedLink: externalCalculator }
+          : { mainEntity: { "@id": canonical + "#calculator" } }),
         breadcrumb: { "@id": canonical + "#breadcrumbs" },
       },
-      {
+      ...(externalCalculator ? [] : [{
         "@type": "WebApplication", "@id": canonical + "#calculator", name, url: canonical, description,
         applicationCategory: "HealthApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript",
         isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
         publisher: { "@type": "Organization", name: "Flavia Wellness", url: siteUrl("/") },
-      },
+      }]),
       {
         "@type": "BreadcrumbList", "@id": canonical + "#breadcrumbs",
         itemListElement: [

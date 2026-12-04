@@ -26,6 +26,7 @@ const directoryTools = [
   { slug: "implantation-calculator", title: "Implantation Calculator", description: "Estimate an implantation window from an ovulation date or a predictable cycle.", icon: Activity, color: "mint" },
   { slug: "bmi-calculator-for-seniors", title: "BMI Calculator for Seniors", description: "Calculate adult BMI with guidance on interpreting it at age 65 and older.", icon: Activity, color: "mint" },
   { slug: "cycling-calories-calculator", title: "Cycling Calories Calculator", description: "Estimate active and total calories for outdoor, indoor, and electric bike rides.", icon: Flame, color: "mint" },
+  { slug: "bmi-calculator-for-teens", title: "BMI Calculator for Teens", description: "Use the CDC child and teen calculator and learn how BMI-for-age is interpreted.", icon: Activity, color: "mint" },
 ];
 
 export function CalculatorCards({ directory = false }: { directory?: boolean }) {
