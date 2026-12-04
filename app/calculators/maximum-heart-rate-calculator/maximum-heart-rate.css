@@ -1,0 +1,7 @@
+.heart-rate-chart { display: block; min-width: 0; max-width: 100%; }
+.heart-rate-chart figure { margin: 8px 0; width: 100%; }
+.heart-rate-chart svg { width: 100%; height: auto; display: block; }
+.heart-rate-chart text { font: 14px var(--body); fill: var(--ink); }
+.heart-rate-chart figcaption { color: var(--muted); font-size: var(--size-small); }
+.heart-rate-chart .current-age { background: #ece4fa; color: var(--purple-dark); font-weight: 700; }
+.calculator-layout:has(.heart-rate-chart) > .panel { min-width: 0; }

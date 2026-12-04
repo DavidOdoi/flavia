@@ -2,6 +2,8 @@
 
 import { EstimateForm, format, type Field, type Values } from "@/components/estimate-form";
 
+import { tanakaMaxHeartRate, traditionalMaxHeartRate } from "@/data/maximum-heart-rate";
+
 const initial = { age: "30", source: "tanaka", maximum: "", resting: "60", method: "maximum", intensity: "65" };
 
 function fields(values: Values): Field[] {
@@ -22,7 +24,7 @@ function fields(values: Values): Field[] {
 
 function calculate(values: Values) {
   const age = Number(values.age);
-  const maximum = values.source === "measured" ? Number(values.maximum) : values.source === "tanaka" ? 208 - 0.7 * age : 220 - age;
+  const maximum = values.source === "measured" ? Number(values.maximum) : values.source === "tanaka" ? tanakaMaxHeartRate(age) : traditionalMaxHeartRate(age);
   const resting = Number(values.resting);
   const reserve = maximum - resting;
   const intensity = Number(values.intensity);
