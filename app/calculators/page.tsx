@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight, Utensils } from "lucide-react";
 import { CalculatorCards } from "@/components/calculator-cards";
 
 export const metadata: Metadata = { title: "Fitness Calculators" };
@@ -9,5 +11,16 @@ export default function Calculators() {
     <h1>FITNESS CALCULATORS</h1>
     <p className="page-intro">Estimate the numbers that can guide your training and nutrition. Choose a calculator to get started.</p>
     <CalculatorCards />
+    <section className="home-section" aria-labelledby="restaurant-calculators">
+      <div className="section-heading"><h2 id="restaurant-calculators">Restaurant Nutrition Calculators</h2></div>
+      <div className="tool-grid">
+        <Link href="/calculators/chipotle-calorie-calculator" className="tool-card">
+          <span className="tool-icon peach"><Utensils size={23} strokeWidth={1.8} /></span>
+          <ArrowUpRight className="card-arrow" size={20} aria-hidden="true" />
+          <h3>Chipotle Calorie Calculator</h3>
+          <p>Build your order and see calories, protein, carbs, fat, fiber, and sodium.</p>
+        </Link>
+      </div>
+    </section>
   </div>;
 }

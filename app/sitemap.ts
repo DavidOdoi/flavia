@@ -1,0 +1,15 @@
+import type { MetadataRoute } from "next";
+import { CALCULATORS } from "@/data/calculators";
+import { sections } from "@/data/editorial";
+import { siteUrl } from "@/data/site-url";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const paths = [
+    "/", "/about", "/terms-of-service", "/privacy-policy", "/calculators", "/calculators/chipotle-calorie-calculator",
+    ...CALCULATORS.map(({ slug }) => `/calculators/${slug}`),
+    ...Object.entries(sections).flatMap(([section, { articles }]) =>
+      [`/${section}`, ...articles.map(({ id }) => `/${section}/${id}`)],
+    ),
+  ];
+  return paths.map((path) => ({ url: siteUrl(path) }));
+}
