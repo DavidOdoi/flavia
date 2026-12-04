@@ -1,3 +1,5 @@
+import { inchesToCm, mifflinStJeor, poundsToKg } from "./resting-energy";
+
 export type UnitSystem = "imperial" | "metric";
 
 export type CalculatorCategory =
@@ -95,16 +97,15 @@ export function validateCalculatorInputs(
 }
 
 function toKg(weight: number, units: UnitSystem): number {
-  return units === "imperial" ? weight * 0.45359237 : weight;
+  return units === "imperial" ? poundsToKg(weight) : weight;
 }
 
 function toCm(height: number, units: UnitSystem): number {
-  return units === "imperial" ? height * 2.54 : height;
+  return units === "imperial" ? inchesToCm(height) : height;
 }
 
 function mifflinBmr(sex: string, weightKg: number, heightCm: number, age: number): number {
-  const base = 10 * weightKg + 6.25 * heightCm - 5 * age;
-  return sex === "male" ? base + 5 : base - 161;
+  return mifflinStJeor({ equation: sex === "male" ? "male" : "female", weightKg, heightCm, age });
 }
 
 const ACTIVITY_OPTIONS: CalculatorFieldOption[] = [

@@ -12,6 +12,7 @@ const directoryTools = [
   ...tools,
   { slug: "bench-press-calculator", title: "Bench Press Calculator", description: "Estimate your bench max, compare formulas, and calculate balanced plate loads.", icon: Dumbbell, color: "violet" },
   { slug: "body-fat-percentage-calculator", title: "Body Fat Percentage Calculator", description: "Compare waist- and BMI-based body composition estimates.", icon: Activity, color: "mint" },
+  { slug: "basal-metabolic-rate-calculator", title: "Basal Metabolic Rate Calculator", description: "Compare two estimates of energy expenditure at rest.", icon: Flame, color: "peach" },
 ];
 
 export function CalculatorCards({ directory = false }: { directory?: boolean }) {
