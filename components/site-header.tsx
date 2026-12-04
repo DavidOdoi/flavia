@@ -10,6 +10,7 @@ export const navigation = [
   { href: "/workouts", label: "Workouts" },
   { href: "/nutrition", label: "Nutrition" },
   { href: "/reviews", label: "Reviews" },
+  { href: "/about", label: "About" },
 ];
 
 export function Brand() {
