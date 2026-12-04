@@ -2,12 +2,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Asterisk, Dumbbell, Flame, Salad, ScanLine } from "lucide-react";
 import { CalculatorCards } from "@/components/calculator-cards";
+import { sections } from "@/data/editorial";
 
 const categories = [
   { name: "Training", title: "Strength plans for home or gym", description: "Choose a plan that fits your schedule and equipment.", href: "/workouts", image: "/images/card-workouts.jpg" },
   { name: "Nutrition", title: "Build meals around protein", description: "Start with guides to protein, calories, and weekly meal prep.", href: "/nutrition", image: "/images/card-nutrition.jpg" },
   { name: "Reviews", title: "Gear worth making room for", description: "Compare what matters when buying weights, scales, or protein powders.", href: "/reviews", image: "/images/card-reviews.jpg" },
 ];
+
+const reviewImages: Readonly<Record<string, string>> = {
+  "adjustable-dumbbells": "/images/home-review-dumbbells.webp",
+  "clean-whey-isolate": "/images/home-review-protein.webp",
+  "digital-food-scale": "/images/home-review-scale.webp",
+};
+
+const featuredReviews = sections.reviews.articles.slice(0, 3);
 
 export default function Home() {
   return <>
@@ -31,7 +40,7 @@ export default function Home() {
         <Link href="/calculators"><Flame size={17} /> Fitness tools</Link>
         <Link href="/workouts"><Dumbbell size={17} /> Workout plans</Link>
         <Link href="/nutrition"><Salad size={17} /> Nutrition guides</Link>
-        <Link href="/reviews"><ScanLine size={17} /> Gear reviews</Link>
+        <Link href="#reviews"><ScanLine size={17} /> Reviews &amp; best picks</Link>
       </nav>
       <section id="tools" className="home-section" aria-labelledby="tools-title">
         <div className="section-heading">
@@ -39,6 +48,21 @@ export default function Home() {
           <Link className="text-link" href="/calculators">All calculators <ArrowUpRight size={17} /></Link>
         </div>
         <CalculatorCards />
+      </section>
+      <section id="reviews" className="home-section" aria-labelledby="reviews-title">
+        <div className="section-heading">
+          <div><p className="eyebrow">GEAR &amp; SUPPLEMENTS</p><h2 id="reviews-title">REVIEWS &amp; BEST PICKS.</h2></div>
+          <Link className="text-link" href="/reviews">All reviews <ArrowUpRight size={17} /></Link>
+        </div>
+        <div className="editorial-grid">
+          {featuredReviews.map((article) => <Link href={`/reviews/${article.id}`} className="editorial-card" key={article.id}>
+            <div className="editorial-image">
+              <Image src={reviewImages[article.id] ?? article.image} alt="" fill sizes="(max-width: 720px) 100vw, 33vw" />
+              <span>{article.tags[0]}</span>
+            </div>
+            <div className="editorial-body"><h3>{article.title}</h3><p>{article.summary}</p><ArrowUpRight size={19} className="card-arrow" /></div>
+          </Link>)}
+        </div>
       </section>
       <section className="home-section home-editorial" aria-labelledby="library-title">
         <div className="section-heading">
