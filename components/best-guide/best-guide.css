@@ -150,3 +150,19 @@
   .guide-table-pair :is(td,th) { padding-inline: 5px; }
   .guide-compare-toolbar { justify-content: flex-start; }
 }
+
+.guide-table-prices { list-style: none; margin: 0; padding: 0; }
+.guide-table-prices li + li { margin-top: 5px; }
+.guide-table-note { display: block; margin-top: 4px; color: var(--muted); line-height: 1.4; }
+.guide-app-logo { width: 42px; height: 42px; object-fit: contain; border-radius: 8px; }
+.guide-prose p + p, .guide-prose p + ul, .guide-prose ul + p { margin-top: 8px; }
+.guide-prose ul { padding-left: 21px; }
+.guide-prose :is(a, strong) { color: var(--guide-dark); }
+.guide-prose h3 { margin-top: 14px; }
+.guide-review-sections > div, .guide-profile-audience { min-width: 0; }
+.guide-profile-audience { margin-top: 13px; }
+.guide-profile-audience h4 { margin: 0; color: var(--guide-dark); }
+.guide-prose-table table { min-width: 260px; }
+.guide-source-links { margin: 7px 0 0; padding: 0; list-style: none; font-size: var(--size-small); }
+.guide-source-links a { display: inline-flex; min-height: 44px; align-items: center; gap: 5px; color: var(--guide-dark); text-decoration: underline; }
+#subscription-cost .guide-field-grid + .guide-caption { margin-block: 6px 9px; }
