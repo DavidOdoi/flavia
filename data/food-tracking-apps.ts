@@ -5,9 +5,12 @@ export const foodTrackingGuide = {
   image: "/images/food-tracking-guide.webp",
 };
 
-export const foodTrackingApps = [
+const foodTrackingApps = [
   {
     id: "myfitnesspal", name: "MyFitnessPal", use: "Everyday calorie logging", site: "https://www.myfitnesspal.com/",
+    audience: "People who frequently log packaged foods or restaurant meals.",
+    access: "Free tier with optional Premium plans",
+    visual: ["Breakfast", "Lunch", "Dinner"],
     summary: "A familiar food diary that’s especially practical if you log a mix of packaged foods, home recipes, and restaurant meals.",
     strengths: ["Large searchable food database", "Save recurring meals and recipes"],
     limits: ["Similar entries can have different nutrition values", "Some logging shortcuts require a paid plan"],
@@ -15,6 +18,9 @@ export const foodTrackingApps = [
   },
   {
     id: "mynetdiary", name: "MyNetDiary", use: "A straightforward diary", site: "https://www.mynetdiary.com/",
+    audience: "People who want an organized daily diary and clear nutrition targets.",
+    access: "Free tier with optional paid plans",
+    visual: ["Meal log", "Daily goals", "Progress"],
     summary: "A structured diary for people who want their meals, daily targets, and progress in one place.",
     strengths: ["Meal-by-meal diary with daily totals", "Tools for setting and monitoring nutrition goals"],
     limits: ["Advanced nutrition reports sit in paid plans", "Goal prompts may be more structure than you need"],
@@ -22,6 +28,9 @@ export const foodTrackingApps = [
   },
   {
     id: "weightwatchers", name: "WeightWatchers", use: "A points-based program", site: "https://www.weightwatchers.com/us/",
+    audience: "People who prefer a points system and the structure of a membership program.",
+    access: "Paid membership plans",
+    visual: ["Points budget", "Meals", "Activity"],
     summary: "A membership program that uses Points to give you a daily framework for food choices.",
     strengths: ["A clear daily Points framework", "Program resources and community support"],
     limits: ["Requires a membership for the full experience", "Points work differently from calories and macros"],
@@ -29,6 +38,9 @@ export const foodTrackingApps = [
   },
   {
     id: "lose-it", name: "Lose It!", use: "Calorie budgeting", site: "https://www.loseit.com/",
+    audience: "Beginners who want a straightforward way to start tracking calories.",
+    access: "Free tier with an optional Premium plan",
+    visual: ["Daily budget", "Logged meals", "Remaining"],
     summary: "A diary designed around a daily calorie budget with a clear view of how much of it you’ve used.",
     strengths: ["Calorie budget is easy to find", "Diary can reuse foods you’ve logged before"],
     limits: ["Some analysis and shortcuts require Premium", "Detailed nutrient tracking is secondary to the calorie budget"],
@@ -36,6 +48,9 @@ export const foodTrackingApps = [
   },
   {
     id: "noom", name: "Noom", use: "Habit coaching", site: "https://www.noom.com/",
+    audience: "People who want lessons and coaching alongside a food diary.",
+    access: "Paid program plans",
+    visual: ["Food log", "Daily lesson", "Check-in"],
     summary: "A structured program that pairs a food log with lessons about eating habits and behavior.",
     strengths: ["Short lessons alongside the diary", "Designed around recurring habits and routines"],
     limits: ["Subscription plans and pricing can vary", "Lessons add time to a daily logging routine"],
@@ -43,6 +58,9 @@ export const foodTrackingApps = [
   },
   {
     id: "cronometer", name: "Cronometer", use: "Detailed nutrient tracking", site: "https://cronometer.com/",
+    audience: "People who want to track vitamins and minerals alongside their macros.",
+    access: "Free tier with an optional Gold plan",
+    visual: ["Protein", "Vitamin C", "Iron"],
     summary: "A detailed diary for people who want to see vitamins and minerals alongside calories and macros.",
     strengths: ["Tracks micronutrients and macronutrients", "Food entries identify their data source"],
     limits: ["The diary takes time to learn", "Nutrient detail depends on the database entry you choose"],
@@ -50,6 +68,9 @@ export const foodTrackingApps = [
   },
   {
     id: "lifesum", name: "Lifesum", use: "Visual meal feedback", site: "https://lifesum.com/",
+    audience: "People who want to see food and water patterns at a glance.",
+    access: "Free tier with an optional Premium plan",
+    visual: ["Meal summary", "Water log", "Daily targets"],
     summary: "A visual diary for logging food and water, with meal plans and recipes available on some plans.",
     strengths: ["Easy-to-scan meal summaries", "Food and water logs in the same app"],
     limits: ["Some meal plans and insights require a subscription", "Meal feedback may feel too broad if you want detailed nutrient data"],
@@ -57,6 +78,9 @@ export const foodTrackingApps = [
   },
   {
     id: "yazio", name: "Yazio", use: "Food logging with fasting tools", site: "https://www.yazio.com/en",
+    audience: "People who want to log meals and optionally keep track of eating windows.",
+    access: "Free tier with an optional Pro plan",
+    visual: ["Food diary", "Macros", "Eating window"],
     summary: "A food diary that brings meal tracking and optional fasting timers into one app.",
     strengths: ["Daily calorie and macro summaries", "Fasting tools available alongside the diary"],
     limits: ["Some recipes and insights sit behind a subscription", "Fasting tools may be unnecessary for your goals"],
@@ -64,11 +88,29 @@ export const foodTrackingApps = [
   },
   {
     id: "simple", name: "Simple", use: "Meal and habit check-ins", site: "https://simple.life/",
+    audience: "People who prefer quick check-ins and a lighter meal journal.",
+    access: "Subscription options vary by offer",
+    visual: ["Meal check-in", "Hydration", "Daily habits"],
     summary: "A lighter journal for recording meals, hydration, and habits without weighing every ingredient.",
     strengths: ["Meal-based check-ins can be quick", "Hydration and other daily habits can be recorded alongside meals"],
     limits: ["Less suited to precise nutrient tracking", "Review the plan terms before subscribing"],
     workflow: "Record what you eat and use the check-ins to reflect on patterns. Choose a more detailed diary if you need exact portions or nutrient totals.",
   },
+] as const;
+
+export const freeAppRankings = [
+  { id: "cronometer", score: 168, highlight: "Detailed vitamins and minerals" },
+  { id: "lose-it", score: 154, highlight: "A simple daily calorie budget" },
+  { id: "myfitnesspal", score: 152, highlight: "A searchable everyday food diary" },
+].map((ranking) => {
+  const app = foodTrackingApps.find(({ id }) => id === ranking.id);
+  if (!app) throw new Error(`Missing food tracking app: ${ranking.id}`);
+  return { ...ranking, app };
+});
+
+export const foodTrackingProfiles = [
+  ...freeAppRankings.map(({ app }) => app),
+  ...foodTrackingApps.filter(({ id }) => !freeAppRankings.some((ranking) => ranking.id === id)),
 ];
 
 export const trackingQuestions = [

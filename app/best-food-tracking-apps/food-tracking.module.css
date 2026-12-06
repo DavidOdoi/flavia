@@ -125,53 +125,136 @@
   scroll-margin-top: 24px;
 }
 
-.pickGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 18px;
+.rankingPanel {
+  margin-top: 16px;
+  padding: 0 clamp(10px, 2vw, 23px);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--guide-panel);
 }
 
-.pick {
+.rankingTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--size-small);
+}
+
+.rankingTable caption {
+  padding: 12px 0 10px;
+  color: var(--muted);
+  text-align: left;
+}
+
+.rankingTable thead,
+.rankingTable td {
+  color: var(--muted);
+}
+
+.rankingTable thead span {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.rankingTable :is(td, th) {
+  padding: 12px 9px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.rankingTable tr > :first-child,
+.rankingTable tr > :nth-child(3) {
+  text-align: center;
+}
+
+.rankingTable tbody tr:first-child {
+  background: #f8f4fd;
+}
+
+.rank,
+.score {
+  display: inline-grid;
+  place-items: center;
+  min-width: 29px;
+  min-height: 29px;
+  padding-inline: 7px;
+  border-radius: 8px;
+  background: #f2eafe;
+  color: var(--guide-accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.rankingTable tbody tr:first-child .rank {
+  background: #fcebc6;
+  color: #745019;
+}
+
+.rankedApp {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  position: relative;
-  min-height: 145px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: var(--guide-panel);
+  align-items: center;
+  gap: 10px;
+}
+
+.rankedApp a {
+  display: inline-block;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.rankedApp a:hover {
+  color: var(--guide-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.highlight,
+.mobileAudience {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.mobileAudience {
+  display: none;
+}
+
+.rankingSource {
+  padding-block: 10px;
   color: var(--muted);
   font-size: var(--size-small);
 }
 
-.pick:hover {
-  border-color: #9a83d4;
-  background: #fdfaff;
+.guide [data-app] {
+  --app-color: #5233a4;
+  --app-tint: #f1eafb;
 }
 
+.guide [data-app="cronometer"] {
+  --app-color: #a03e22;
+  --app-tint: #fff0e8;
+}
+
+.guide [data-app="lose-it"] {
+  --app-color: #925018;
+  --app-tint: #fff3df;
+}
+
+.guide [data-app="myfitnesspal"] {
+  --app-color: #2952b2;
+  --app-tint: #eaf0ff;
+}
+
+.appIcon,
 .pickIcon {
   display: inline-grid;
   place-items: center;
   width: 43px;
   height: 43px;
+  flex: none;
   border-radius: 11px;
-  background: var(--guide-soft);
-  color: var(--guide-accent);
-  margin-bottom: 10px;
-}
-
-.pick strong {
-  color: var(--ink);
-  font-size: 17px;
-}
-
-.pickArrow {
-  position: absolute;
-  top: 18px;
-  right: 14px;
-  color: var(--guide-accent);
+  background: var(--app-tint, var(--guide-soft));
+  color: var(--app-color, var(--guide-accent));
 }
 
 .appList {
@@ -193,25 +276,98 @@
   border-color: #9a83d4;
 }
 
-.appBar {
-  padding: 17px clamp(18px, 3vw, 28px);
-  background: #f5f0fc;
-  border-bottom: 1px solid var(--line);
+.profileLead {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: stretch;
 }
 
-.appBar p,
-.appLink {
-  color: var(--guide-accent);
+.appVisual {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 20px 12px 13px;
+  background: var(--app-tint);
+  color: var(--app-color);
+}
+
+.appVisual figcaption {
+  font-size: var(--size-small);
+  font-weight: 600;
+}
+
+.phone {
+  width: 155px;
+  padding: 13px 9px 9px;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 4px 6px 0 #21183215;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.phoneHeader,
+.phoneSummary,
+.phoneRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.phoneHeader svg,
+.phoneSummary svg {
+  flex: none;
+}
+
+.phoneSummary {
+  align-items: start;
+  flex-direction: column;
+  padding: 8px;
+  margin-block: 10px 5px;
+  border-radius: 6px;
+  background: var(--app-tint);
+  font-weight: 700;
+}
+
+.phoneRow {
+  justify-content: space-between;
+  padding: 5px 2px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.phoneRow:last-child {
+  border-bottom: 0;
+}
+
+.profileIntro,
+.appBody {
+  padding: clamp(18px, 3vw, 30px);
+}
+
+.profileIntro {
+  align-self: center;
+}
+
+.profileIntro h3 {
+  margin: 2px 0 9px;
+  font: 800 var(--size-h2)/1.1 var(--display);
+}
+
+.profileIntro p {
+  color: var(--muted);
+}
+
+.profileIntro .profileUse {
+  color: var(--app-color);
   font-size: var(--size-small);
   font-weight: 700;
 }
 
-.appBar h3 {
-  margin-top: 3px;
-}
-
-.appBody {
-  padding: clamp(18px, 3vw, 28px);
+.profileIntro a {
+  margin-top: 15px;
 }
 
 .appBody :is(p, li),
@@ -220,29 +376,36 @@
   color: var(--muted);
 }
 
-.appBody h4 {
-  margin: 0 0 3px;
+.appBody h4,
+.tradeoffs h4 {
+  margin: 0 0 4px;
   font-size: inherit;
+}
+
+.appBody p + h4 {
+  margin-top: 17px;
 }
 
 .tradeoffs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-block: 19px;
+  border-block: 1px solid var(--line);
 }
 
 .tradeoffs > div {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 13px 15px;
+  padding: 14px clamp(18px, 3vw, 30px);
+  color: var(--muted);
 }
 
-.tradeoffs h4,
-.appLink {
+.tradeoffs > div + div {
+  border-left: 1px solid var(--line);
+}
+
+.tradeoffs h4 {
   display: flex;
   align-items: center;
   gap: 7px;
+  color: var(--ink);
 }
 
 .tradeoffs h4 svg {
@@ -263,12 +426,27 @@
   margin-block: 3px;
 }
 
-.appLink {
-  width: fit-content;
-  margin-top: 17px;
+.access {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 18px 0 0;
+  padding: 8px 11px;
+  border-radius: 7px;
+  background: #f7f3fc;
+  font-size: var(--size-small);
 }
 
-.guide :is(.appLink, .advice a, .breadcrumb a):hover {
+.access dt {
+  font-weight: 800;
+}
+
+.access dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.guide :is(.advice a, .breadcrumb a):hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -281,6 +459,7 @@
 }
 
 .advice .pickIcon {
+  margin-bottom: 10px;
   background: #e0eee4;
   color: var(--guide-olive);
 }
@@ -361,32 +540,52 @@
   }
 }
 
-@media (max-width: 560px) {
-  .pickGrid,
+@media (max-width: 600px) {
+  .audienceColumn {
+    display: none;
+  }
+
+  .mobileAudience {
+    display: block;
+    margin-top: 4px;
+  }
+
+  .rankingTable :is(td, th) {
+    padding-inline: 4px;
+  }
+
+  .rank,
+  .score {
+    min-width: 25px;
+    padding-inline: 4px;
+  }
+
+  .rankedApp {
+    gap: 7px;
+    align-items: start;
+  }
+
+  .rankedApp .appIcon {
+    width: 27px;
+    height: 27px;
+    border-radius: 6px;
+  }
+
+  .rankedApp .appIcon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .profileLead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .tradeoffs {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .pick {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 11px;
-    align-items: center;
-    min-height: 0;
-    padding-right: 40px;
-  }
-
-  .pickIcon {
-    grid-row: span 2;
-    margin-bottom: 0;
-  }
-
-  .advice .pickIcon {
-    margin-bottom: 10px;
-  }
-
-  .pickArrow {
-    top: 50%;
-    transform: translateY(-50%);
+  .tradeoffs > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--line);
   }
 }

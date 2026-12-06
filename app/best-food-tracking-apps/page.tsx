@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronRight, CircleMinus, List, ScanLine, SlidersHorizontal, Utensils } from "lucide-react";
-import { foodTrackingApps, foodTrackingGuide, trackingQuestions } from "@/data/food-tracking-apps";
+import { Activity, Apple, ArrowDown, ArrowUpRight, BookOpen, Check, ChevronRight, CircleMinus, Clock, Droplets, List, ScanLine, SlidersHorizontal, Target, Utensils } from "lucide-react";
+import { foodTrackingGuide, foodTrackingProfiles, freeAppRankings, trackingQuestions } from "@/data/food-tracking-apps";
 import { siteUrl } from "@/data/site-url";
 import styles from "./food-tracking.module.css";
 
@@ -12,11 +12,17 @@ export const metadata: Metadata = {
   alternates: { canonical: siteUrl(foodTrackingGuide.href) },
 };
 
-const featured = [
-  { app: foodTrackingApps[0], icon: ScanLine },
-  { app: foodTrackingApps[1], icon: BookOpen },
-  { app: foodTrackingApps[5], icon: SlidersHorizontal },
-];
+const appIcons = {
+  cronometer: SlidersHorizontal,
+  "lose-it": Target,
+  myfitnesspal: ScanLine,
+  mynetdiary: BookOpen,
+  weightwatchers: Activity,
+  noom: Apple,
+  lifesum: Droplets,
+  yazio: Clock,
+  simple: Utensils,
+};
 
 export default function FoodTrackingGuide() {
   return (
@@ -46,7 +52,7 @@ export default function FoodTrackingGuide() {
           <p><List size={18} aria-hidden="true" /> In this guide</p>
           <ul>
             <li><a href="#top-picks">Top picks</a></li>
-            {foodTrackingApps.map((app) => <li key={app.id}><a href={`#${app.id}`}>{app.name}</a></li>)}
+            {foodTrackingProfiles.map((app) => <li key={app.id}><a href={`#${app.id}`}>{app.name}</a></li>)}
             <li><a href="#choosing-an-app">How to choose</a></li>
             <li><a href="#common-questions">Common questions</a></li>
           </ul>
@@ -55,28 +61,70 @@ export default function FoodTrackingGuide() {
         <div className={styles.articleBody}>
           <section className={styles.picks} id="top-picks" aria-labelledby="top-picks-heading">
             <h2 id="top-picks-heading">Our Top Picks</h2>
-            <div className={styles.pickGrid}>
-              {featured.map(({ app, icon: Icon }) => (
-                <a key={app.id} href={`#${app.id}`} className={styles.pick}>
-                  <span className={styles.pickIcon}><Icon size={23} aria-hidden="true" /></span>
-                  <span>{app.use}</span>
-                  <strong>{app.name}</strong>
-                  <ArrowRight className={styles.pickArrow} size={17} aria-hidden="true" />
-                </a>
-              ))}
+            <div className={styles.rankingPanel}>
+              <table className={styles.rankingTable} aria-describedby="ranking-source">
+                <caption>Best free food tracking apps, 2026</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Rank</th>
+                    <th scope="col">App</th>
+                    <th scope="col">Score <span>/ 200</span></th>
+                    <th scope="col" className={styles.audienceColumn}>Best for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {freeAppRankings.map(({ app, score, highlight }, rank) => {
+                    const Icon = appIcons[app.id];
+                    return (
+                      <tr key={app.id} data-app={app.id}>
+                        <td><span className={styles.rank}>{rank + 1}</span></td>
+                        <th scope="row">
+                          <div className={styles.rankedApp}>
+                            <span className={styles.appIcon}><Icon size={21} aria-hidden="true" /></span>
+                            <div>
+                              <a href={`#${app.id}`}>{app.name}</a>
+                              <span className={styles.highlight}>{highlight}</span>
+                              <span className={styles.mobileAudience}>{app.audience}</span>
+                            </div>
+                          </div>
+                        </th>
+                        <td><span className={styles.score}>{score}</span></td>
+                        <td className={styles.audienceColumn}>{app.audience}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              <p id="ranking-source" className={styles.rankingSource}>Scores come from the reference comparison.</p>
             </div>
           </section>
 
           <section aria-labelledby="all-apps-heading">
             <h2 id="all-apps-heading">All 9 Apps Compared</h2>
             <ol className={styles.appList}>
-              {foodTrackingApps.map((app) => (
-                <li key={app.id} id={app.id} className={styles.app}>
-                  <div className={styles.appBar}>
-                    <div><p>{app.use}</p><h3>{app.name}</h3></div>
-                  </div>
-                  <div className={styles.appBody}>
-                    <p>{app.summary}</p>
+              {foodTrackingProfiles.map((app) => {
+                const Icon = appIcons[app.id];
+                return (
+                  <li key={app.id} id={app.id} data-app={app.id} className={styles.app}>
+                    <div className={styles.profileLead}>
+                      <figure className={styles.appVisual}>
+                        <div className={styles.phone} aria-hidden="true">
+                          <div className={styles.phoneHeader}>
+                            <Icon size={18} />
+                            <strong>{app.name}</strong>
+                          </div>
+                          <div className={styles.phoneSummary}><Icon size={24} /><span>{app.use}</span></div>
+                          {app.visual.map((label) => <div className={styles.phoneRow} key={label}><span>{label}</span><ChevronRight size={12} /></div>)}
+                        </div>
+                        <figcaption>Illustrative preview</figcaption>
+                      </figure>
+                      <div className={styles.profileIntro}>
+                        <p className={styles.profileUse}>{app.use}</p>
+                        <h3>{app.name}</h3>
+                        <p>{app.summary}</p>
+                        <a className="button button-primary" href={app.site}>Visit {app.name} <ArrowUpRight size={16} aria-hidden="true" /></a>
+                      </div>
+                    </div>
                     <div className={styles.tradeoffs}>
                       <div>
                         <h4><Check size={17} aria-hidden="true" /> Pros</h4>
@@ -87,12 +135,16 @@ export default function FoodTrackingGuide() {
                         <ul>{app.limits.map((point) => <li key={point}>{point}</li>)}</ul>
                       </div>
                     </div>
-                    <h4>How it works</h4>
-                    <p>{app.workflow}</p>
-                    <a className={styles.appLink} href={app.site}>Visit {app.name} <ArrowUpRight size={16} aria-hidden="true" /></a>
-                  </div>
-                </li>
-              ))}
+                    <div className={styles.appBody}>
+                      <h4>Who it’s best for</h4>
+                      <p>{app.audience}</p>
+                      <h4>How it works</h4>
+                      <p>{app.workflow}</p>
+                      <dl className={styles.access}><dt>Access</dt><dd>{app.access}</dd></dl>
+                    </div>
+                  </li>
+                );
+              })}
             </ol>
           </section>
 
