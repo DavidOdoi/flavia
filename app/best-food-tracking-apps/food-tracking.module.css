@@ -1,0 +1,392 @@
+.guide {
+  --guide-panel: #fff;
+  --guide-soft: #f0e9fc;
+  --guide-accent: #542fb5;
+  --guide-olive: #315c49;
+  background: #fcfafc;
+  padding-bottom: clamp(48px, 8vw, 96px);
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: var(--size-small);
+  padding-block: 23px 17px;
+}
+
+.breadcrumb a {
+  color: var(--guide-accent);
+  font-weight: 700;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--guide-soft);
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(36px, 5vw, 72px);
+}
+
+.heroCopy h1 {
+  max-width: 16ch;
+  text-wrap: balance;
+}
+
+.heroCopy p {
+  max-width: 37ch;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+.byline {
+  color: var(--ink);
+  font-size: var(--size-small);
+  font-weight: 700;
+  margin-block: 15px 25px;
+}
+
+.heroImage {
+  position: relative;
+  min-height: 410px;
+  background: #e1d8e9;
+}
+
+.heroImage img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.articleLayout {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(28px, 6vw, 92px);
+  margin-top: clamp(34px, 6vw, 76px);
+}
+
+.contents {
+  position: sticky;
+  top: 24px;
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  border-top: 3px solid var(--guide-accent);
+  padding-block: 15px;
+  font-size: var(--size-small);
+}
+
+.contents p {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+  font-weight: 800;
+}
+
+.contents ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contents a {
+  display: block;
+  padding: 5px 6px;
+  margin-inline: 2px;
+  border-radius: 5px;
+  color: var(--muted);
+}
+
+.contents a:hover,
+.contents a:focus-visible {
+  background: var(--guide-soft);
+  color: var(--guide-accent);
+}
+
+.articleBody {
+  min-width: 0;
+}
+
+.articleBody > section + section {
+  margin-top: clamp(36px, 5vw, 64px);
+}
+
+.articleBody :is(section, li)[id] {
+  scroll-margin-top: 24px;
+}
+
+.pickGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.pick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  min-height: 145px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--guide-panel);
+  color: var(--muted);
+  font-size: var(--size-small);
+}
+
+.pick:hover {
+  border-color: #9a83d4;
+  background: #fdfaff;
+}
+
+.pickIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 11px;
+  background: var(--guide-soft);
+  color: var(--guide-accent);
+  margin-bottom: 10px;
+}
+
+.pick strong {
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.pickArrow {
+  position: absolute;
+  top: 18px;
+  right: 14px;
+  color: var(--guide-accent);
+}
+
+.appList {
+  display: grid;
+  gap: 20px;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+
+.app {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--guide-panel);
+}
+
+.app:target {
+  border-color: #9a83d4;
+}
+
+.appBar {
+  padding: 17px clamp(18px, 3vw, 28px);
+  background: #f5f0fc;
+  border-bottom: 1px solid var(--line);
+}
+
+.appBar p,
+.appLink {
+  color: var(--guide-accent);
+  font-size: var(--size-small);
+  font-weight: 700;
+}
+
+.appBar h3 {
+  margin-top: 3px;
+}
+
+.appBody {
+  padding: clamp(18px, 3vw, 28px);
+}
+
+.appBody :is(p, li),
+.questions details p,
+.advice p {
+  color: var(--muted);
+}
+
+.appBody h4 {
+  margin: 0 0 3px;
+  font-size: inherit;
+}
+
+.tradeoffs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 19px;
+}
+
+.tradeoffs > div {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+
+.tradeoffs h4,
+.appLink {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tradeoffs h4 svg {
+  color: var(--guide-olive);
+  flex: none;
+}
+
+.tradeoffs > div + div h4 svg {
+  color: #85502d;
+}
+
+.tradeoffs ul {
+  margin: 6px 0 0;
+  padding-left: 19px;
+}
+
+.tradeoffs li {
+  margin-block: 3px;
+}
+
+.appLink {
+  width: fit-content;
+  margin-top: 17px;
+}
+
+.guide :is(.appLink, .advice a, .breadcrumb a):hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.advice {
+  padding: clamp(22px, 4vw, 38px);
+  border-radius: 16px;
+  background: #eff5ef;
+  border: 1px solid #d9e9df;
+}
+
+.advice .pickIcon {
+  background: #e0eee4;
+  color: var(--guide-olive);
+}
+
+.advice p {
+  margin-top: 12px;
+}
+
+.advice a {
+  color: var(--guide-accent);
+  font-weight: 700;
+}
+
+.questions h2 {
+  margin-bottom: 16px;
+}
+
+.questions details {
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.questions details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.questions summary {
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.questions summary::marker {
+  color: var(--guide-accent);
+}
+
+.questions details p {
+  margin: 10px 0 0 17px;
+}
+
+@media (max-width: 900px) {
+  .articleLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .contents {
+    position: static;
+    max-height: none;
+    padding-block: 12px;
+    border-top-width: 2px;
+  }
+
+  .contents ul {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .contents a {
+    border: 1px solid var(--line);
+    border-radius: 5px;
+  }
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroCopy {
+    padding: 28px 23px;
+  }
+
+  .heroImage {
+    min-height: 0;
+    aspect-ratio: 1.65;
+  }
+}
+
+@media (max-width: 560px) {
+  .pickGrid,
+  .tradeoffs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pick {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 11px;
+    align-items: center;
+    min-height: 0;
+    padding-right: 40px;
+  }
+
+  .pickIcon {
+    grid-row: span 2;
+    margin-bottom: 0;
+  }
+
+  .advice .pickIcon {
+    margin-bottom: 10px;
+  }
+
+  .pickArrow {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
