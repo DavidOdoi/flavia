@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import {
-  availabilityLabels, billingLabels, comparePrices, featureStatus, formatPrice, matchProducts, priceRequirement, requestedFeature, usd,
+  availabilityLabels, billingLabels, comparePrices, featureStatus, formatPrice, matchProducts, priceRequirement, usd,
   type BestGuide, type Billing, type Product,
 } from "@/data/best-guides";
 
@@ -36,7 +36,11 @@ export function ProductFinder({ products, criteria, devices = [], goals, pricing
   const requirements = [
     ...requiredFeatures.map((key) => ({
       label: featureCriteria.find(({ id }) => id === key)?.label ?? key,
-      resolve: (product: Product) => requestedFeature(product, key, budget === "free", selectedDevices),
+      resolve(product: Product) {
+        const status = featureStatus(product, key);
+        if (budget !== "free") return status;
+        return status === "paid" ? "unavailable" as const : status === "available" ? "unknown" as const : status;
+      },
     })),
     ...devices.filter(({ id }) => selectedDevices.includes(id)).map(({ id, label }) => ({
       label, resolve: (product: Product) => featureStatus(product, id),
@@ -100,8 +104,7 @@ export function ProductFinder({ products, criteria, devices = [], goals, pricing
 
 export function ComparisonTable({ products, criteria, devices = [], pricing, featuredComparison }: ComparisonProps) {
   const id = useId();
-  const [view, setView] = useState<"pair" | "all">("all");
-  const [expanded, setExpanded] = useState(false);
+  const [view, setView] = useState<"pair" | "all">("pair");
   const [pair, setPair] = useState<[string, string]>(featuredComparison ?? [products[0]?.id ?? "", products[1]?.id ?? ""]);
   const [features, setFeatures] = useState<string[]>([]);
   const [onlyFree, setOnlyFree] = useState(false);
@@ -110,7 +113,8 @@ export function ComparisonTable({ products, criteria, devices = [], pricing, fea
   const sortable = pricing ? billingModes.filter((mode) =>
     products.filter((product) => typeof product.prices?.[mode] === "number").length >= 2) : [];
   const visible = products.filter((product) => (!onlyFree || product.freePlan === true) && features.every((key) => {
-    const status = requestedFeature(product, key, onlyFree);
+    const status = featureStatus(product, key);
+    if (onlyFree) return status === "free";
     return status === "free" || status === "paid" || status === "available";
   }));
   if (sort) visible.sort((a, b) => comparePrices(a, b, sort));
@@ -119,17 +123,6 @@ export function ComparisonTable({ products, criteria, devices = [], pricing, fea
   const ordered = view === "pair" && first
     ? [first, ...(second ? [second] : []), ...visible.filter((product) => product !== first && product !== second)]
     : visible;
-  const comparableCriteria = criteria.filter(({ comparison }) => comparison !== false);
-  const overview = comparableCriteria.filter(({ overview }) => overview);
-  const featureRows = expanded ? [...comparableCriteria, ...devices] : overview.length ? overview : comparableCriteria.slice(0, 4);
-  function paidPrice(product: Product) {
-    if (product.priceSummary) return product.priceSummary;
-    const available = billingModes.filter((mode) => typeof product.prices?.[mode] === "number" ||
-      (mode === "annual" && product.annualMonthlyEquivalent !== undefined));
-    return available.length ? <ul className="guide-table-prices">{available.map((mode) =>
-      <li key={mode}>{mode === "annual" && product.annualMonthlyEquivalent !== undefined && product.prices?.annual === undefined
-        ? formatPrice(product, mode) : `${formatPrice(product, mode)} · ${billingLabels[mode]}`}</li>)}</ul> : "Check current paid pricing";
-  }
   const filteredOut = (product: Product) => view === "pair" && product !== first && product !== second;
 
   function changePair(index: 0 | 1, value: string) {
@@ -155,10 +148,7 @@ export function ComparisonTable({ products, criteria, devices = [], pricing, fea
           <button type="button" aria-pressed={view === "pair"} onClick={() => setView("pair")}>Compare two</button>
           <button type="button" aria-pressed={view === "all"} onClick={() => setView("all")}>Show all</button>
         </div>
-        <button type="button" className="guide-button guide-button-light" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>
-          {expanded ? "Show essential specs" : "Show all specs"}
-        </button>
-        <p className="guide-caption" role="status">{visible.length} of {products.length} apps meet the filters. {expanded ? "All specs shown." : "Essential specs shown."}</p>
+        <p className="guide-caption" role="status">{visible.length} of {products.length} candidates meet the filters.</p>
       </div>
       {view === "pair" && visible.length > 1 && <div className="guide-field-grid guide-pair-fields">
         {[first, second].map((selected, index) => {
@@ -182,21 +172,15 @@ export function ComparisonTable({ products, criteria, devices = [], pricing, fea
               <tr><th scope="row">Permanent free plan</th>{ordered.map((product) => <td key={product.id} hidden={filteredOut(product)}>
                 {product.freePlan === undefined ? "Unverified" : product.freePlan ? "Available" : "Unavailable"}
               </td>)}</tr>
-              {expanded ? billingModes.map((billing) => <tr key={billing}><th scope="row">{billingLabels[billing]}</th>{ordered.map((product) =>
-                <td key={product.id} hidden={filteredOut(product)}>{formatPrice(product, billing)}</td>)}</tr>)
-                : <tr><th scope="row">Paid pricing</th>{ordered.map((product) =>
-                  <td key={product.id} hidden={filteredOut(product)}>{paidPrice(product)}</td>)}</tr>}
+              {billingModes.map((billing) => <tr key={billing}><th scope="row">{billingLabels[billing]}</th>{ordered.map((product) =>
+                <td key={product.id} hidden={filteredOut(product)}>{formatPrice(product, billing)}</td>)}</tr>)}
             </>}
-            {featureRows.map((criterion) => <tr key={criterion.id}>
+            {[...criteria, ...devices].map((criterion) => <tr key={criterion.id}>
               <th scope="row">{criterion.label}</th>{ordered.map((product) => <td key={product.id} hidden={filteredOut(product)}>
-                {criterion.kind === "feature" ? <>
-                  {availabilityLabels[featureStatus(product, criterion.id)]}
-                  {product.featureNotes?.[criterion.id] && <small className="guide-table-note">{product.featureNotes[criterion.id]}</small>}
-                </> : product.facts[criterion.id] ?? "Unverified"}
+                {criterion.kind === "feature" ? availabilityLabels[featureStatus(product, criterion.id)] : product.facts[criterion.id] ?? "Unverified"}
               </td>)}
             </tr>)}
-            {expanded && <tr><th scope="row">Important limitation</th>{ordered.map((product) =>
-              <td key={product.id} hidden={filteredOut(product)}>{product.limitation}</td>)}</tr>}
+            <tr><th scope="row">Important limitation</th>{ordered.map((product) => <td key={product.id} hidden={filteredOut(product)}>{product.limitation}</td>)}</tr>
           </tbody>
         </table>
       </div> : <p>Clear a filter or use the finder to see the closest candidates.</p>}

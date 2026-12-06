@@ -22,8 +22,6 @@ export function productDestination(destination: Destination, country: string) {
   return { href: destination.official, rel: undefined, sponsored: false } as const;
 }
 
-export type GuideImage = { src: string; alt: string; width: number; height: number; source: string; rights: string; caption: string };
-
 export type Product = {
   id: string;
   name: string;
@@ -31,23 +29,20 @@ export type Product = {
   icon?: "calendar" | "targets" | "list" | "book" | "discover";
   limitation: string;
   facts: Record<string, string>;
-  featureNotes?: Record<string, string>;
-  featureDevices?: Record<string, string[]>;
-  priceNotes?: Partial<Record<Billing, string>>;
-  priceSummary?: string;
-  costNote?: string;
-  cta?: string;
-  logo?: GuideImage;
   features: Partial<Record<string, Availability>>;
   prices?: Partial<Record<Billing, number | "unavailable">>;
   annualMonthlyEquivalent?: number;
   freePlan?: boolean;
-  imagery?: GuideImage;
-  review: { atGlance: string; sections: { title: string; text: string }[]; benefits: string[] };
-  sources?: { label: string; href: string; context?: "pricing" | "workflow" }[];
+  imagery?: { src: string; alt: string; width: number; height: number; source: string; rights: string; caption: string };
+  shortlist: string;
+  workflow: string;
+  audience: string;
+  alternative: string;
+  pros: string[];
+  cons: string[];
 };
 
-export type Criterion = { id: string; label: string; kind: "feature" | "fact"; filter?: boolean; finder?: boolean; overview?: boolean; comparison?: boolean };
+export type Criterion = { id: string; label: string; kind: "feature" | "fact"; filter?: boolean; finder?: boolean };
 export type Goal = { id: string; label: string; features: string[] };
 export type Evidence = {
   title: string; url: string; facts: string[]; region: string; platform: string; tier: string;
@@ -60,12 +55,11 @@ export type BestGuide = {
   heroImage?: { src: string; alt: string; width: number; height: number };
   featuredComparison?: [string, string];
   products: Product[]; criteria: Criterion[]; goals: Goal[]; devices?: Criterion[];
-  subscriptions?: { defaultProduct: string };
+  subscriptions?: { monthly: string; annual: string };
   sections: { profiles: string; scenarios: string; buyerTips: string; methodology: string };
-  scenarios: string;
-  conclusion: string;
+  scenarios: { title: string; text: string }[];
   buyerTips: { title: string; text: string }[];
-  methodology: string;
+  methodology: string[];
   faqs: { question: string; answer: string }[];
   related: { href: string; label: string }[];
   evidence: Evidence[];
@@ -99,14 +93,6 @@ export function matchProducts(products: Product[], requirements: { label: string
   return exact.length ? exact : matches.sort((a, b) => b.met.length - a.met.length || a.missing.length - b.missing.length);
 }
 
-export function requestedFeature(product: Product, id: string, freeOnly: boolean, devices: string[] = []): Availability {
-  const supportedDevices = product.featureDevices?.[id];
-  if (supportedDevices && devices.some((device) => !supportedDevices.includes(device))) return "unavailable";
-  const status = featureStatus(product, id);
-  if (!freeOnly) return status;
-  return status === "paid" ? "unavailable" : status === "available" ? "unknown" : status;
-}
-
 export function priceRequirement(product: Product, preference: "free" | Billing): Availability {
   if (preference === "free") return product.freePlan === undefined ? "unknown" : product.freePlan ? "free" : "unavailable";
   return billingStatus(product, preference);
@@ -123,7 +109,7 @@ export function comparePrices(a: Product, b: Product, billing: Billing) {
 
 export function formatPrice(product: Product, billing: Billing) {
   const price = product.prices?.[billing];
-  if (typeof price === "number") return [usd(price), product.priceNotes?.[billing]].filter(Boolean).join(" · ");
+  if (typeof price === "number") return usd(price);
   if (price === "unavailable") return "Unavailable";
   if (billing === "annual" && product.annualMonthlyEquivalent !== undefined) {
     return `${usd(product.annualMonthlyEquivalent)}/month equivalent · annual charge unverified`;

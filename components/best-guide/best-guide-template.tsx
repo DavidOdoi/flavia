@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Markdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { ArrowDown, ArrowUpRight, BookOpen, CalendarDays, Compass, ListChecks, Target } from "lucide-react";
 import { ProductFinder, ComparisonTable } from "./guide-tools";
 import { SubscriptionCalculator } from "./subscription-calculator";
@@ -35,8 +33,8 @@ function ExternalAction({ product, country }: { product: Product; country: strin
   const destination = guideDestinations[product.id];
   if (!destination) return null;
   const { href, rel } = productDestination(destination, country);
-  return <a className="guide-button guide-button-light" href={href} rel={rel}>
-    {product.cta ?? "Visit website"} <ArrowUpRight size={17} aria-hidden="true" />
+  return <a className="guide-button guide-button-light" href={href} rel={rel} aria-label={`Visit the ${product.name} website`}>
+    Visit website <ArrowUpRight size={17} aria-hidden="true" />
   </a>;
 }
 
@@ -54,9 +52,8 @@ function CostSummary({ product }: { product: Product }) {
     (billing === "annual" && product.annualMonthlyEquivalent !== undefined));
   return <>
     <span>{product.freePlan === undefined ? "Free plan unverified" : product.freePlan ? "Permanent free plan" : "Paid plans"}</span>
-    {product.priceSummary ? <span>{product.priceSummary}</span> : documented.length
-      ? documented.map((billing) => <span key={billing}>{billingLabels[billing]} · {formatPrice(product, billing)}</span>)
-      : <span>Check current paid pricing</span>}
+    {documented.length ? documented.map((billing) => <span key={billing}>{billingLabels[billing]} · {formatPrice(product, billing)}</span>)
+      : <span>Price unverified</span>}
   </>;
 }
 
@@ -71,16 +68,16 @@ function TopPicks({ guide }: { guide: BestGuide }) {
       <p>Start with the job you need help with. Open a profile for the details behind each pick.</p></div>
     <ul className="guide-picks">
       {guide.products.map((product) => {
-        const features = product.review.benefits;
+        const features = guide.criteria.filter(({ kind, id }) => kind === "feature" &&
+          ["free", "paid", "available"].includes(featureStatus(product, id))).slice(0, 3);
         return <li className="guide-panel guide-pick" key={product.id}>
           <div className="guide-pick-heading">
-            {product.logo ? <Image className="guide-app-logo" src={product.logo.src} alt={product.logo.alt}
-              width={product.logo.width} height={product.logo.height} sizes="42px" /> : <ProductIcon product={product} />}
+            {product.imagery ? <ProductImage imagery={product.imagery} /> : <ProductIcon product={product} />}
             <h3>{product.name}</h3>
           </div>
           <p className="guide-use">{product.use}</p>
           {guide.subscriptions && <div className="guide-pricing"><CostSummary product={product} /></div>}
-          {features.length > 0 && <ul className="guide-feature-summary">{features.map((label) => <li key={label}>{label}</li>)}</ul>}
+          {features.length > 0 && <ul className="guide-feature-summary">{features.map(({ id, label }) => <li key={id}>{label}</li>)}</ul>}
           <p className="guide-pick-caveat">{product.limitation}</p>
           <div className="guide-pick-end">
             <a href={`#${product.id}`} aria-label={`Read the ${product.name} profile`}>Read profile <ArrowDown size={15} aria-hidden="true" /></a>
@@ -92,47 +89,24 @@ function TopPicks({ guide }: { guide: BestGuide }) {
   </section>;
 }
 
-function GuideMarkdown({ children }: { children: string }) {
-  return <div className="guide-prose"><Markdown skipHtml remarkPlugins={[remarkGfm]} components={{
-    table: ({ node: _node, ...props }) => <div className="guide-table-wrapper guide-prose-table" role="region"
-      tabIndex={0} aria-label="Price comparison"><table {...props} /></div>,
-  }}>{children}</Markdown></div>;
-}
-
-function ReviewSection({ section, product }: { section: Product["review"]["sections"][number]; product: Product }) {
-  const context = /pricing/i.test(section.title) ? "pricing" : /^How /.test(section.title) ? "workflow" : undefined;
-  const sources = context ? product.sources?.filter((source) => source.context === context) : undefined;
-  return <div><h4>{section.title}</h4><GuideMarkdown>{section.text}</GuideMarkdown>
-    {!!sources?.length && <ul className="guide-source-links">{sources.map(({ label, href }) =>
-      <li key={href}><a href={href}>{label} <ArrowUpRight size={14} aria-hidden="true" /></a></li>)}</ul>}
-  </div>;
-}
-
 function ProductProfiles({ guide }: { guide: BestGuide }) {
   return <section id="app-profiles" className="guide-section" aria-labelledby="profile-title">
     <div className="guide-section-heading"><h2 id="profile-title">{guide.sections.profiles}</h2></div>
-    {guide.products.map((product) => {
-      const details = product.review.sections.filter(({ title }) => title !== "Pros" && title !== "Cons");
-      const prosCons = product.review.sections.filter(({ title }) => title === "Pros" || title === "Cons");
-      const audience = details.find(({ title }) => title.startsWith("Who should"));
-      const supported = guide.devices?.filter(({ id }) => ["available", "free", "paid"].includes(featureStatus(product, id)));
-      return <section className="guide-panel guide-profile" id={product.id} key={product.id}>
-        <div className="guide-profile-top"><div className="guide-profile-name"><ProductIcon product={product} /><div>
-          <h3>{product.name}</h3><p className="guide-use">Best for {product.use.toLowerCase()}</p>
-        </div></div><ExternalAction product={product} country={guide.country} /></div>
-        <ProductImage imagery={product.imagery} />
-        <GuideMarkdown>{product.review.atGlance}</GuideMarkdown>
-        {!!supported?.length && <p className="guide-caption">Platforms · {supported.map(({ id, label }) =>
-          id === "desktop" ? product.featureNotes?.desktop?.replace(/\.$/, "") ?? label : label).join(" · ")}</p>}
-        <div className="guide-profile-columns guide-review-sections">
-          {details.filter((section) => section !== audience).map((section) => <ReviewSection section={section} product={product} key={section.title} />)}
-        </div>
-        {!!prosCons.length && <div className="guide-profile-columns guide-pros-cons">
-          {prosCons.map((section) => <ReviewSection section={section} product={product} key={section.title} />)}
-        </div>}
-        {audience && <div className="guide-profile-audience"><ReviewSection section={audience} product={product} /></div>}
-      </section>;
-    })}
+    {guide.products.map((product) => <section className="guide-panel guide-profile" id={product.id} key={product.id}>
+      <div className="guide-profile-top"><div className="guide-profile-name"><ProductIcon product={product} /><div><h3>{product.name}</h3><p className="guide-use">{product.use}</p></div></div>
+        <ExternalAction product={product} country={guide.country} /></div>
+      {guide.subscriptions && <div className="guide-pricing"><CostSummary product={product} /></div>}
+      <p>{product.shortlist}</p>
+      <div className="guide-profile-columns">
+        <div><h4>Workflow to try</h4><p>{product.workflow}</p></div>
+        <div><h4>Who it could suit</h4><p>{product.audience}</p><h4>When to look elsewhere</h4><p>{product.alternative}</p></div>
+      </div>
+      <div className="guide-profile-columns guide-pros-cons">
+        <div><h4>Documented strengths</h4>{product.pros.length ? <ul>{product.pros.map((item) => <li key={item}>{item}</li>)}</ul>
+          : <p>Evidence review pending.</p>}</div>
+        <div><h4>Limitations and open questions</h4><ul>{product.cons.map((item) => <li key={item}>{item}</li>)}</ul></div>
+      </div>
+    </section>)}
   </section>;
 }
 
@@ -169,7 +143,7 @@ export function BestGuideTemplate({ guide }: { guide: BestGuide }) {
         <p className="guide-lede">{guide.intro[0]}</p>
         <p className="guide-byline">{guide.author} <span aria-hidden="true">·</span>
           {" "}<time dateTime={guide.updated}>{dateFormatter.format(new Date(`${guide.updated}T00:00:00Z`))}</time></p>
-        {guide.draft && <p className="guide-caption">Editorial draft</p>}
+        {guide.draft && <p className="guide-caption">Editorial draft · Product research and review pending</p>}
         <div className="guide-hero-actions">
           <a className="guide-button guide-button-primary" href="#comparison">Compare the apps <ArrowDown size={16} aria-hidden="true" /></a>
           <a className="guide-button guide-button-light" href="#finder">Find my match</a>
@@ -190,27 +164,26 @@ export function BestGuideTemplate({ guide }: { guide: BestGuide }) {
     <ProductProfiles guide={guide} />
     <section className="guide-section guide-copy" id="lifestyle">
       <h2>{guide.sections.scenarios}</h2>
-      <GuideMarkdown>{guide.scenarios}</GuideMarkdown>
+      <div className="guide-scenarios">{guide.scenarios.map(({ title, text }) => <div className="guide-panel" key={title}><h3>{title}</h3><p>{text}</p></div>)}</div>
     </section>
-    {guide.subscriptions && <SubscriptionCalculator products={guide.products} defaultProduct={guide.subscriptions.defaultProduct} />}
+    {guide.subscriptions && <SubscriptionCalculator examples={guide.subscriptions} />}
     <section className="guide-section guide-copy" id="buying-guide"><h2>{guide.sections.buyerTips}</h2>
-      <ol className="guide-tips">{guide.buyerTips.map(({ title, text }) => <li key={title}><h3>{title}</h3><GuideMarkdown>{text}</GuideMarkdown></li>)}</ol>
+      <ol className="guide-tips">{guide.buyerTips.map(({ title, text }) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
     </section>
     <section className="guide-section guide-copy" id="methodology"><h2>{guide.sections.methodology}</h2>
-      <GuideMarkdown>{guide.methodology}</GuideMarkdown>
+      {guide.methodology.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
     </section>
     <section className="guide-section guide-copy" id="related-tools"><h2>Related Flavia resources</h2>
       <ul>{guide.related.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
     </section>
     <section className="guide-section guide-copy" id="faq"><h2>Frequently asked questions</h2>
-      {guide.faqs.map(({ question, answer }) => <div className="guide-faq" key={question}><h3>{question}</h3><GuideMarkdown>{answer}</GuideMarkdown></div>)}
+      {guide.faqs.map(({ question, answer }) => <div className="guide-faq" key={question}><h3>{question}</h3><p>{answer}</p></div>)}
     </section>
-    <section className="guide-section guide-copy" id="conclusion"><h2>Conclusion</h2><GuideMarkdown>{guide.conclusion}</GuideMarkdown></section>
     <section className="guide-section guide-copy" id="sources"><h2>Sources and verification status</h2>
       <ul className="guide-evidence">{guide.evidence.map((source) => <li key={source.url}>
         <a href={source.url}>{source.title} <ArrowUpRight size={15} aria-hidden="true" /></a>
         <p className="guide-caption">{source.region} · {source.tier} · Platform: {source.platform}
-          {" · "}{source.status === "confirmed" && source.checkedOn ? `Research reviewed ${dateFormatter.format(new Date(`${source.checkedOn}T00:00:00Z`))}`
+          {" · "}{source.status === "confirmed" && source.checkedOn ? `Verified ${source.checkedOn}`
             : source.status === "brief" ? "Supplied research · independent verification pending" : "Independent verification pending"}</p>
         <ul>{source.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
       </li>)}</ul>

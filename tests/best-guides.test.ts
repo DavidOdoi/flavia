@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { comparePrices, featureStatus, formatPrice, matchProducts, priceRequirement, productDestination, requestedFeature,
+import { comparePrices, featureStatus, formatPrice, matchProducts, priceRequirement, productDestination,
   subscriptionCosts, type BestGuide, type Product,
 } from "../data/best-guides";
 import { mealPlanningGuide } from "../data/meal-planning-guide";
@@ -12,36 +12,24 @@ const paprika = products.find(({ id }) => id === "paprika")!;
 describe("buying guide product comparisons", () => {
   it("distinguishes unknown features from unavailable prices or features", () => {
     expect(priceRequirement(planToEat, "free")).toBe("unavailable");
-    expect(priceRequirement(paprika, "free")).toBe("free");
-    expect(featureStatus(paprika, "groceries")).toBe("free");
-    expect(featureStatus(paprika, "sharing")).toBe("unknown");
-    expect(priceRequirement(paprika, "monthly")).toBe("unknown");
-    expect(paprika.prices?.oneTime).toBeUndefined();
+    expect(priceRequirement(paprika, "free")).toBe("unknown");
+    expect(featureStatus(paprika, "groceries")).toBe("unknown");
     expect(formatPrice(eatThisMuch, "annual")).toContain("annual charge unverified");
     expect(comparePrices(eatThisMuch, planToEat, "annual")).toBeGreaterThan(0);
   });
 
   it("returns only documented matches when available", () => {
     const result = matchProducts(products, [{ label: "Automatic planning", resolve: (product) => featureStatus(product, "automatic") }]);
-    expect(result.map(({ product }) => product.id)).toEqual(["eat-this-much", "samsung-food"]);
+    expect(result.map(({ product }) => product.id)).toEqual(["eat-this-much"]);
   });
 
   it("explains a missing preference separately from unverified criteria", () => {
-    const result = matchProducts([eatThisMuch, planToEat], [
+    const result = matchProducts(products, [
       { label: "Permanent free plan", resolve: (product) => priceRequirement(product, "free") },
-      { label: "Household sharing", resolve: (product) => requestedFeature(product, "sharing", true) },
+      { label: "Household sharing", resolve: (product) => featureStatus(product, "sharing") },
     ]);
     expect(result[0]).toMatchObject({ product: { id: "eat-this-much" }, met: ["Permanent free plan"], unknown: ["Household sharing"], missing: [] });
-    expect(result.find(({ product }) => product.id === "plan-to-eat")?.missing).toEqual(["Permanent free plan", "Household sharing"]);
-  });
-
-  it("keeps paid tiers and unsupported platforms out of free matches", () => {
-    const samsung = products.find(({ id }) => id === "samsung-food")!;
-    expect(requestedFeature(eatThisMuch, "groceries", true)).toBe("unavailable");
-    expect(requestedFeature(samsung, "sharing", true, ["web"])).toBe("unavailable");
-    expect(requestedFeature(samsung, "sharing", true, ["android", "ios"])).toBe("free");
-    const result = matchProducts(products, [{ label: "Free grocery lists", resolve: (product) => requestedFeature(product, "groceries", true) }]);
-    expect(result.map(({ product }) => product.id)).toEqual(["mealime", "paprika", "samsung-food"]);
+    expect(result.find(({ product }) => product.id === "plan-to-eat")?.missing).toEqual(["Permanent free plan"]);
   });
 
   it("accepts hardware-specific criteria without billing data", () => {
@@ -73,16 +61,6 @@ describe("buying guide product comparisons", () => {
 
 describe("subscription cost calculator", () => {
   const inputs = { monthly: 595, annual: 4900, purchase: null, extras: 0, years: 3, subscriptions: 1 };
-  it.each([[595, 4900, 7140, 2240], [699, 5999, 8388, 2389]])("compares first-year prices", (monthly, annual, total, difference) => {
-    expect(subscriptionCosts({ ...inputs, monthly, annual, years: 1, renewAnnual: null }))
-      .toMatchObject({ monthly: total, annual, annualDifference: difference });
-  });
-
-  it("keeps an absent annual price out of the results", () => {
-    expect(subscriptionCosts({ ...inputs, annual: null, years: 1, renewAnnual: null }))
-      .toMatchObject({ monthly: 7140, annual: null, annualDifference: null });
-  });
-
   it("matches the supplied three-year comparison with explicit renewal", () => {
     expect(subscriptionCosts({ ...inputs, renewAnnual: true })).toMatchObject({
       monthly: 21420, annual: 14700, annualDifference: 6720,
