@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BookOpen, CalendarDays, Compass, ListChecks, Target } from "lucide-react";
 import { ProductFinder, ComparisonTable } from "./guide-tools";
 import { SubscriptionCalculator } from "./subscription-calculator";
 import { billingLabels, featureStatus, formatPrice, productDestination,
@@ -12,6 +12,7 @@ import { siteUrl } from "@/data/site-url";
 import "./best-guide.css";
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
+const productIcons = { calendar: CalendarDays, targets: Target, list: ListChecks, book: BookOpen, discover: Compass };
 const billingModes = ["monthly", "annual", "oneTime"] as const;
 
 export function bestGuideMetadata(guide: BestGuide): Metadata {
@@ -22,7 +23,9 @@ export function bestGuideMetadata(guide: BestGuide): Metadata {
     alternates: { canonical },
     robots: guide.draft || process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } : undefined,
     openGraph: { type: "article", title: guide.seoTitle, description: guide.description, url: canonical,
-      siteName: "Flavia Wellness", modifiedTime: `${guide.updated}T00:00:00Z`, locale: "en_US" },
+      siteName: "Flavia Wellness",
+      images: guide.heroImage ? [{ url: siteUrl(guide.heroImage.src), width: guide.heroImage.width, height: guide.heroImage.height, alt: guide.heroImage.alt }] : undefined,
+      modifiedTime: `${guide.updated}T00:00:00Z`, locale: "en_US" },
   };
 }
 
@@ -54,29 +57,31 @@ function CostSummary({ product }: { product: Product }) {
   </>;
 }
 
+function ProductIcon({ product }: { product: Product }) {
+  const Icon = product.icon ? productIcons[product.icon] : null;
+  return Icon ? <span className="guide-product-icon"><Icon size={20} aria-hidden="true" /></span> : null;
+}
+
 function TopPicks({ guide }: { guide: BestGuide }) {
-  return <section className="guide-section" id="top-picks" aria-labelledby="guide-top-title">
+  return <section className="guide-section guide-top-picks" id="top-picks" aria-labelledby="guide-top-title">
     <div className="guide-section-heading"><h2 id="guide-top-title">Top picks at a glance</h2>
-      <p>Compare the shortlist by use case.</p></div>
+      <p>Start with the job you need help with. Open a profile for the details behind each pick.</p></div>
     <ul className="guide-picks">
       {guide.products.map((product) => {
         const features = guide.criteria.filter(({ kind, id }) => kind === "feature" &&
           ["free", "paid", "available"].includes(featureStatus(product, id))).slice(0, 3);
-        const supported = guide.devices?.filter(({ id }) => ["free", "paid", "available"].includes(featureStatus(product, id)));
         return <li className="guide-panel guide-pick" key={product.id}>
-          <div>
-            <ProductImage imagery={product.imagery} />
-            <h3>{product.name}</h3><p className="guide-use">{product.use}</p>
+          <div className="guide-pick-heading">
+            {product.imagery ? <ProductImage imagery={product.imagery} /> : <ProductIcon product={product} />}
+            <h3>{product.name}</h3>
           </div>
-          <div className="guide-pick-facts">
-            {guide.subscriptions && <div className="guide-pricing"><CostSummary product={product} /></div>}
-            {features.length > 0 && <ul>{features.map(({ id, label }) => <li key={id}>{label}</li>)}</ul>}
-            {guide.devices && <p className="guide-caption">{supported?.length ? supported.map(({ label }) => label).join(" · ") : "Device support unverified"}</p>}
-            <p><strong>Check before choosing</strong> {product.limitation}</p>
-          </div>
-          <div className="guide-actions">
+          <p className="guide-use">{product.use}</p>
+          {guide.subscriptions && <div className="guide-pricing"><CostSummary product={product} /></div>}
+          {features.length > 0 && <ul className="guide-feature-summary">{features.map(({ id, label }) => <li key={id}>{label}</li>)}</ul>}
+          <p className="guide-pick-caveat">{product.limitation}</p>
+          <div className="guide-pick-end">
+            <a href={`#${product.id}`} aria-label={`Read the ${product.name} profile`}>Read profile <ArrowDown size={15} aria-hidden="true" /></a>
             <ExternalAction product={product} country={guide.country} />
-            <a href={`#${product.id}`}>Read profile <ArrowDown size={15} aria-hidden="true" /></a>
           </div>
         </li>;
       })}
@@ -88,7 +93,7 @@ function ProductProfiles({ guide }: { guide: BestGuide }) {
   return <section id="app-profiles" className="guide-section" aria-labelledby="profile-title">
     <div className="guide-section-heading"><h2 id="profile-title">{guide.sections.profiles}</h2></div>
     {guide.products.map((product) => <section className="guide-panel guide-profile" id={product.id} key={product.id}>
-      <div className="guide-profile-top"><div><h3>{product.name}</h3><p className="guide-use">{product.use}</p></div>
+      <div className="guide-profile-top"><div className="guide-profile-name"><ProductIcon product={product} /><div><h3>{product.name}</h3><p className="guide-use">{product.use}</p></div></div>
         <ExternalAction product={product} country={guide.country} /></div>
       {guide.subscriptions && <div className="guide-pricing"><CostSummary product={product} /></div>}
       <p>{product.shortlist}</p>
@@ -108,13 +113,13 @@ function ProductProfiles({ guide }: { guide: BestGuide }) {
 export function BestGuideTemplate({ guide }: { guide: BestGuide }) {
   const url = siteUrl(guide.path);
   const sponsored = guide.products.some(({ id }) => guideDestinations[id] && productDestination(guideDestinations[id], guide.country).sponsored);
-  const toolProps = { products: guide.products, criteria: guide.criteria, devices: guide.devices, goals: guide.goals, pricing: !!guide.subscriptions };
+  const toolProps = { products: guide.products, criteria: guide.criteria, devices: guide.devices, goals: guide.goals, pricing: !!guide.subscriptions, featuredComparison: guide.featuredComparison };
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "Article", "@id": `${url}#article`, url, headline: guide.title, description: guide.description,
         dateModified: guide.updated, author: { "@type": "Organization", name: guide.author },
-        publisher: { "@type": "Organization", name: "Flavia Wellness", url: siteUrl("/") }, inLanguage: "en-US", mainEntityOfPage: url },
+        publisher: { "@type": "Organization", name: "Flavia Wellness", url: siteUrl("/") }, inLanguage: "en-US", mainEntityOfPage: url, image: guide.heroImage ? siteUrl(guide.heroImage.src) : undefined },
       { "@type": "BreadcrumbList", "@id": `${url}#breadcrumbs`, itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: siteUrl("/") },
         { "@type": "ListItem", position: 2, name: guide.categoryName, item: siteUrl(guide.categoryUrl) },
@@ -132,29 +137,30 @@ export function BestGuideTemplate({ guide }: { guide: BestGuide }) {
       <ol><li><Link href="/">Home</Link></li><li><Link href={guide.categoryUrl}>{guide.categoryName}</Link></li><li aria-current="page">{guide.breadcrumb}</li></ol>
     </nav>
     <header className="guide-hero">
-      <div>
+      <div className="guide-hero-copy">
         <p className="guide-category">{guide.category}</p>
         <h1>{guide.title}</h1>
         <p className="guide-lede">{guide.intro[0]}</p>
         <p className="guide-byline">{guide.author} <span aria-hidden="true">·</span>
           {" "}<time dateTime={guide.updated}>{dateFormatter.format(new Date(`${guide.updated}T00:00:00Z`))}</time></p>
         {guide.draft && <p className="guide-caption">Editorial draft · Product research and review pending</p>}
+        <div className="guide-hero-actions">
+          <a className="guide-button guide-button-primary" href="#comparison">Compare the apps <ArrowDown size={16} aria-hidden="true" /></a>
+          <a className="guide-button guide-button-light" href="#finder">Find my match</a>
+        </div>
         {sponsored && <p className="guide-disclosure">Flavia Wellness may earn a commission if you purchase through certain links on this page. Our recommendations are based on editorial research and are independent of commission amounts.</p>}
       </div>
-      <section className="guide-quick" aria-labelledby="quick-title">
-        <h2 id="quick-title">Quick answer</h2>
-        <p>Start with the use case that fits your needs.</p>
-        <ul>{guide.products.map(({ use, name, id }) => <li key={id}><a href={`#${id}`}>{name}</a><span>{use}</span></li>)}</ul>
-      </section>
+      {guide.heroImage && <Image className="guide-hero-image" {...guide.heroImage}
+        sizes="(max-width: 640px) calc(100vw - 44px), (max-width: 1000px) 40vw, 440px" preload />}
     </header>
     <nav className="guide-jump" aria-label="On this page">
-      <a href="#finder">Find a match</a><a href="#top-picks">Top picks</a><a href="#comparison">Compare products</a>
-      {guide.subscriptions && <a href="#subscription-cost">Calculate cost</a>}<a href="#methodology">How we evaluated</a>
+      <a href="#top-picks">Top picks</a><a href="#comparison">Side-by-side comparison</a><a href="#finder">Find my match</a>
+      {guide.subscriptions && <a href="#subscription-cost">Compare costs</a>}<a href="#methodology">Our research</a>
     </nav>
-    <div className="guide-intro">{guide.intro.slice(1).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-    <ProductFinder {...toolProps} />
     <TopPicks guide={guide} />
     <ComparisonTable {...toolProps} />
+    <ProductFinder {...toolProps} />
+    <div className="guide-intro">{guide.intro.slice(1).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
     <ProductProfiles guide={guide} />
     <section className="guide-section guide-copy" id="lifestyle">
       <h2>{guide.sections.scenarios}</h2>

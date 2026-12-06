@@ -26,6 +26,7 @@ export type Product = {
   id: string;
   name: string;
   use: string;
+  icon?: "calendar" | "targets" | "list" | "book" | "discover";
   limitation: string;
   facts: Record<string, string>;
   features: Partial<Record<string, Availability>>;
@@ -51,6 +52,8 @@ export type Evidence = {
 export type BestGuide = {
   path: string; title: string; seoTitle: string; description: string; category: string; categoryName: string; categoryUrl: string; breadcrumb: string;
   country: string; draft: boolean; updated: string; author: string; intro: string[];
+  heroImage?: { src: string; alt: string; width: number; height: number };
+  featuredComparison?: [string, string];
   products: Product[]; criteria: Criterion[]; goals: Goal[]; devices?: Criterion[];
   subscriptions?: { monthly: string; annual: string };
   sections: { profiles: string; scenarios: string; buyerTips: string; methodology: string };

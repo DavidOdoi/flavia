@@ -13,6 +13,9 @@ export const mealPlanningGuide: BestGuide = {
   draft: true,
   updated: "2026-12-06",
   author: "Flavia Wellness Editorial",
+  heroImage: { src: "/images/meal-planning-guide.webp", width: 1180, height: 885,
+    alt: "A weekly meal plan in an open notebook beside tomatoes, basil, and a phone." },
+  featuredComparison: ["eat-this-much", "plan-to-eat"],
   intro: [
     "Planning a week of meals can feel like another job when you’re balancing work, family responsibilities, and a grocery budget. A meal planning app can help you organize recipes, prepare shopping lists, and decide what to cook before the week begins.",
     "The right choice depends on where planning gets stuck. Some apps suggest meals for you, while others give recipes you already love a place to live. This guide compares five candidates by method, cost, flexibility, and how they could fit into a household’s routine.",
@@ -42,7 +45,7 @@ export const mealPlanningGuide: BestGuide = {
   subscriptions: { monthly: "5.95", annual: "49" },
   products: [
     {
-      id: "mealime", name: "Mealime", use: "Everyday meal planning", limitation: "Current price, supported devices, and feature tiers need confirmation.",
+      id: "mealime", icon: "calendar", name: "Mealime", use: "Everyday meal planning", limitation: "Current price, supported devices, and feature tiers need confirmation.",
       facts: {}, features: {},
       shortlist: "Mealime is the candidate for readers who want one simple routine for deciding what to cook and shopping for it.",
       workflow: "Try planning three ordinary dinners, then check whether the app makes it easy to swap a meal, reuse ingredients, and adjust the list for food you already have.",
@@ -51,7 +54,7 @@ export const mealPlanningGuide: BestGuide = {
       pros: [], cons: ["The current free and paid entitlements are unverified.", "Grocery-list and automatic-planning details still need confirmation."],
     },
     {
-      id: "eat-this-much", name: "Eat This Much", use: "Planning around nutrition targets", limitation: "Weekly planning and grocery lists are listed as premium features in the supplied pricing research.",
+      id: "eat-this-much", icon: "targets", name: "Eat This Much", use: "Planning around nutrition targets", limitation: "Weekly planning and grocery lists are listed as premium features in the supplied pricing research.",
       facts: { trial: "Advertised in the brief · terms unverified" },
       features: { automatic: "available", calendar: "paid", groceries: "paid", organization: "available" },
       freePlan: true, annualMonthlyEquivalent: 500,
@@ -63,7 +66,7 @@ export const mealPlanningGuide: BestGuide = {
       cons: ["Weekly planning and grocery lists are listed as premium.", "Actual monthly billing, annual charge, and trial terms are unconfirmed."],
     },
     {
-      id: "plan-to-eat", name: "Plan to Eat", use: "Making a plan from your own recipes", limitation: "The supplied pricing research lists a trial and paid plans. A permanent free tier is unavailable.",
+      id: "plan-to-eat", icon: "list", name: "Plan to Eat", use: "Making a plan from your own recipes", limitation: "The supplied pricing research lists a trial and paid plans. A permanent free tier is unavailable.",
       facts: { trial: "14 days without a card, according to the brief" },
       features: { calendar: "paid", groceries: "paid", organization: "paid" },
       freePlan: false, prices: { monthly: 595, annual: 4900 },
@@ -75,7 +78,7 @@ export const mealPlanningGuide: BestGuide = {
       cons: ["There is no permanent free plan in the supplied pricing research.", "Household access and recipe-import details need confirmation."],
     },
     {
-      id: "paprika", name: "Paprika Recipe Manager", use: "Building a personal recipe library", limitation: "Platform pricing, separate purchases, and sync requirements need confirmation.",
+      id: "paprika", icon: "book", name: "Paprika Recipe Manager", use: "Building a personal recipe library", limitation: "Platform pricing, separate purchases, and sync requirements need confirmation.",
       facts: {}, features: {},
       shortlist: "Paprika is the recipe-library candidate. Evaluate it as a home for recipes you want to cook again, with planning as a separate part of the decision.",
       workflow: "Use a few representative recipes as a trial checklist. Check ingredient editing, search, what happens to imported instructions, and how the same recipe opens on a second device.",
@@ -84,7 +87,7 @@ export const mealPlanningGuide: BestGuide = {
       pros: [], cons: ["Current costs by platform are unverified.", "The account and purchase requirements for syncing need confirmation."],
     },
     {
-      id: "samsung-food", name: "Samsung Food", use: "Discovering recipes for a meal plan", limitation: "US plan entitlements, device support, and sharing or shopping integrations need confirmation.",
+      id: "samsung-food", icon: "discover", name: "Samsung Food", use: "Discovering recipes for a meal plan", limitation: "US plan entitlements, device support, and sharing or shopping integrations need confirmation.",
       facts: {}, features: {},
       shortlist: "Samsung Food is the recipe-discovery candidate for readers looking for ideas they can turn into a practical weekly plan.",
       workflow: "Pick a recipe you could cook on a busy day, then check how it moves into a plan and whether shopping, editing, and sharing work in your region.",
