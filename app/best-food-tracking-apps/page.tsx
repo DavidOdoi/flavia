@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronRight, CircleMinus, List, ScanLine, SlidersHorizontal, Utensils } from "lucide-react";
-import { foodTrackingApps, trackingQuestions } from "@/data/food-tracking-apps";
+import { foodTrackingApps, foodTrackingGuide, trackingQuestions } from "@/data/food-tracking-apps";
+import { siteUrl } from "@/data/site-url";
 import styles from "./food-tracking.module.css";
 
 export const metadata: Metadata = {
-  title: "9 Best Food Tracking Apps for Different Goals",
-  description: "Compare nine food tracking apps for calorie logging, nutrients, meal habits, and more. See what each app does well and where it falls short.",
-  robots: { index: false, follow: false },
+  title: foodTrackingGuide.title,
+  description: foodTrackingGuide.description,
+  alternates: { canonical: siteUrl(foodTrackingGuide.href) },
 };
 
 const featured = [
@@ -29,13 +30,13 @@ export default function FoodTrackingGuide() {
 
         <div className={styles.hero}>
           <div className={styles.heroCopy}>
-            <h1>9 Best Food Tracking Apps for Different Goals</h1>
+            <h1>{foodTrackingGuide.title}</h1>
             <p>Find a food diary that fits the way you eat, whether you want to check calories, track nutrients, or keep a simple record of your meals.</p>
             <span className={styles.byline}>By Flavia Wellness</span>
             <a href="#top-picks" className="button button-primary">See the top picks <ArrowDown size={17} aria-hidden="true" /></a>
           </div>
           <div className={styles.heroImage}>
-            <Image src="/images/food-tracking-guide.webp" alt="A food diary on a phone next to a bowl of grains and vegetables" fill preload sizes="(max-width: 800px) 100vw, 55vw" />
+            <Image src={foodTrackingGuide.image} alt="A food diary on a phone next to a bowl of grains and vegetables" fill preload sizes="(max-width: 800px) 100vw, 55vw" />
           </div>
         </div>
       </div>

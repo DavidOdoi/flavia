@@ -1,3 +1,10 @@
+export const foodTrackingGuide = {
+  href: "/best-food-tracking-apps",
+  title: "9 Best Food Tracking Apps for Different Goals",
+  description: "Compare nine food tracking apps for calorie logging, nutrients, meal habits, and more. See what each app does well and where it falls short.",
+  image: "/images/food-tracking-guide.webp",
+};
+
 export const foodTrackingApps = [
   {
     id: "myfitnesspal", name: "MyFitnessPal", use: "Everyday calorie logging", site: "https://www.myfitnesspal.com/",
