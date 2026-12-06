@@ -1,0 +1,62 @@
+.introduction,
+.method p {
+  color: var(--muted);
+}
+
+.introduction p + p,
+.productIntro p + p,
+.productBody p + p {
+  margin-top: 9px;
+}
+
+.picks {
+  margin-top: 29px;
+}
+
+.table tr > :is(:first-child, :nth-child(3)) {
+  text-align: left;
+}
+
+.table tbody tr:first-child {
+  background: transparent;
+}
+
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.table a {
+  color: var(--purple-dark);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.productIntro {
+  background: #f4eefb;
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+}
+
+.buying h3 {
+  margin-top: 23px;
+}
+
+.method p,
+.buying h3 + p {
+  margin-top: 10px;
+}
+
+.more {
+  margin-top: 28px;
+}
+
+@media (max-width: 480px) {
+  .table :is(th, td) {
+    padding: 8px 5px;
+    overflow-wrap: anywhere;
+  }
+}
