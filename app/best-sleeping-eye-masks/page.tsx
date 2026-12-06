@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: guide.title,
   description: guide.description,
   alternates: { canonical: siteUrl(guide.href) },
-  robots: { index: false, follow: false },
 };
 
 export default function SleepingEyeMasksPage() {

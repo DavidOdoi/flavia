@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { CALCULATORS } from "@/data/calculators";
 import { sections } from "@/data/editorial";
 import { foodTrackingGuide } from "@/data/food-tracking-apps";
+import { sleepingEyeMasksGuide } from "@/data/sleeping-eye-masks";
 import { siteUrl } from "@/data/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -24,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/calculators/cycling-calories-calculator",
     "/calculators/max-squat-calculator",
     foodTrackingGuide.href,
+    sleepingEyeMasksGuide.href,
     ...CALCULATORS.map(({ slug }) => `/calculators/${slug}`),
     ...Object.entries(sections).flatMap(([section, { articles }]) =>
       [`/${section}`, ...articles.map(({ id }) => `/${section}/${id}`)],
