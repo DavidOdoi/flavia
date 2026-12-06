@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Activity, Apple, ArrowDown, ArrowUpRight, BookOpen, Check, ChevronRight, CircleMinus, Clock, Droplets, List, ScanLine, SlidersHorizontal, Target, Utensils } from "lucide-react";
-import { foodTrackingGuide, foodTrackingProfiles, freeAppRankings, trackingQuestions } from "@/data/food-tracking-apps";
+import { foodTrackingGuide, foodTrackingProfiles, freeAppRankings, screenshotCredit, trackingQuestions } from "@/data/food-tracking-apps";
 import { siteUrl } from "@/data/site-url";
+import { AppScreenshot } from "./app-screenshot";
 import styles from "./food-tracking.module.css";
 
 export const metadata: Metadata = {
@@ -80,7 +81,14 @@ export default function FoodTrackingGuide() {
                         <td><span className={styles.rank}>{rank + 1}</span></td>
                         <th scope="row">
                           <div className={styles.rankedApp}>
-                            <span className={styles.appIcon}><Icon size={21} aria-hidden="true" /></span>
+                            <div className={styles.appIcon} aria-hidden="true">
+                              <AppScreenshot
+                                compact
+                                src={app.screenshot.replace("resize=560:*", "resize=96:*")}
+                                alt=""
+                                fallback={<Icon size={21} />}
+                              />
+                            </div>
                             <div>
                               <a href={`#${app.id}`}>{app.name}</a>
                               <span className={styles.highlight}>{highlight}</span>
@@ -107,17 +115,24 @@ export default function FoodTrackingGuide() {
                 return (
                   <li key={app.id} id={app.id} data-app={app.id} className={styles.app}>
                     <div className={styles.profileLead}>
-                      <figure className={styles.appVisual}>
-                        <div className={styles.phone} aria-hidden="true">
-                          <div className={styles.phoneHeader}>
-                            <Icon size={18} />
-                            <strong>{app.name}</strong>
-                          </div>
-                          <div className={styles.phoneSummary}><Icon size={24} /><span>{app.use}</span></div>
-                          {app.visual.map((label) => <div className={styles.phoneRow} key={label}><span>{label}</span><ChevronRight size={12} /></div>)}
-                        </div>
-                        <figcaption>Illustrative preview</figcaption>
-                      </figure>
+                      <div className={styles.appVisual}>
+                        <AppScreenshot
+                          src={app.screenshot}
+                          alt={`In-app screen from ${app.name}`}
+                          fallback={
+                            <div className={styles.phone} aria-hidden="true">
+                              <div className={styles.phoneHeader}>
+                                <Icon size={18} />
+                                <strong>{app.name}</strong>
+                              </div>
+                              <div className={styles.phoneSummary}><Icon size={24} /><span>{app.use}</span></div>
+                              {app.visual.map((label) => <div className={styles.phoneRow} key={label}><span>{label}</span><ChevronRight size={12} /></div>)}
+                            </div>
+                          }
+                          loadedCaption={<span>Image via <a href={screenshotCredit}>Good Housekeeping</a></span>}
+                          fallbackCaption={<span>Illustrative preview · <a href={app.screenshot}>View app screenshot <ArrowUpRight size={12} aria-hidden="true" /></a></span>}
+                        />
+                      </div>
                       <div className={styles.profileIntro}>
                         <p className={styles.profileUse}>{app.use}</p>
                         <h3>{app.name}</h3>
@@ -152,7 +167,8 @@ export default function FoodTrackingGuide() {
             <span className={styles.pickIcon}><Utensils size={23} aria-hidden="true" /></span>
             <h2 id="choosing-heading">How to Choose a Food Tracking App</h2>
             <p>Start with the detail you actually need. A calorie diary can help you check your daily totals, while a nutrient tracker can show how your vitamin and mineral intake adds up. A short meal journal may suit you if you mainly want to spot patterns.</p>
-            <p>Check how quickly you can log meals you eat regularly and which features are available before upgrading. If you only need an estimate to start with, use Flavia’s <Link href="/calculators/tdee">daily calorie calculator</Link>.</p>
+            <p>Check how quickly you can log meals you eat regularly and which features are available before upgrading. To estimate your daily energy needs or compare protein, fat, and carbohydrate targets, try Flavia’s <Link href="/calculators/tdee">daily calorie calculator</Link> and <Link href="/calculators/macro">macro calculator</Link>.</p>
+            <p>Check packaged food entries against the <a href="https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label">Nutrition Facts label</a>. For basic ingredients, look up values in <a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a>. If you’re logging takeout, the <Link href="/calculators/chipotle-calorie-calculator">Chipotle calorie calculator</Link> and <Link href="/calculators/chick-fil-a-nutrition-calculator">Chick-fil-A nutrition calculator</Link> can help you enter a meal built with custom portions.</p>
           </section>
 
           <section id="common-questions" className={styles.questions} aria-labelledby="questions-heading">

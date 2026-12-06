@@ -292,11 +292,6 @@
   color: var(--app-color);
 }
 
-.appVisual figcaption {
-  font-size: var(--size-small);
-  font-weight: 600;
-}
-
 .phone {
   width: 155px;
   padding: 13px 9px 9px;
@@ -588,4 +583,63 @@
     border-left: 0;
     border-top: 1px solid var(--line);
   }
+}
+
+.screenshotMedia {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+.imageFrame {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.screenshotMedia .imageFrame {
+  min-height: 202px;
+}
+
+.screenshot {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  visibility: hidden;
+}
+
+[data-loaded="true"] .screenshot {
+  visibility: visible;
+}
+
+.thumbnailMedia {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.thumbnailMedia .imageFrame {
+  height: 100%;
+}
+
+.screenshotCaption {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: var(--size-small);
+  font-weight: 600;
+}
+
+.screenshotCaption a,
+.advice a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.screenshotCaption a svg {
+  display: inline;
+  vertical-align: middle;
 }

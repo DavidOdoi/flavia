@@ -1,3 +1,5 @@
+export const screenshotCredit = "https://www.goodhousekeeping.com/what-to-buy/g28245675/best-food-tracking-apps/";
+
 export const foodTrackingGuide = {
   href: "/best-food-tracking-apps",
   title: "9 Best Food Tracking Apps for Different Goals",
@@ -8,6 +10,7 @@ export const foodTrackingGuide = {
 const foodTrackingApps = [
   {
     id: "myfitnesspal", name: "MyFitnessPal", use: "Everyday calorie logging", site: "https://www.myfitnesspal.com/",
+    screenshot: "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1661385244-3b38a8fc-796c-4545-8394-ac9a7bfe3455-1661385196.png?crop=1xw:1xh;0xw,0xh&resize=560:*",
     audience: "People who frequently log packaged foods or restaurant meals.",
     access: "Free tier with optional Premium plans",
     visual: ["Breakfast", "Lunch", "Dinner"],
@@ -18,6 +21,7 @@ const foodTrackingApps = [
   },
   {
     id: "mynetdiary", name: "MyNetDiary", use: "A straightforward diary", site: "https://www.mynetdiary.com/",
+    screenshot: "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1668133691-16d3673c-a8bd-40eb-8900-cfba9cc3c4a9-1659719385.png?crop=1xw:1xh;0xw,0xh&resize=560:*",
     audience: "People who want an organized daily diary and clear nutrition targets.",
     access: "Free tier with optional paid plans",
     visual: ["Meal log", "Daily goals", "Progress"],
@@ -28,6 +32,7 @@ const foodTrackingApps = [
   },
   {
     id: "weightwatchers", name: "WeightWatchers", use: "A points-based program", site: "https://www.weightwatchers.com/us/",
+    screenshot: "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1660675566-e2357b10-d214-49c7-9213-4453b92859e7-1660675490.png?crop=1xw:1xh;0xw,0xh&resize=560:*",
     audience: "People who prefer a points system and the structure of a membership program.",
     access: "Paid membership plans",
     visual: ["Points budget", "Meals", "Activity"],
@@ -38,6 +43,7 @@ const foodTrackingApps = [
   },
   {
     id: "lose-it", name: "Lose It!", use: "Calorie budgeting", site: "https://www.loseit.com/",
+    screenshot: "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1668132753-4720dcd6-674b-4097-a9b4-6652be7070b7-1668132665.png?crop=1xw:1xh;0xw,0xh&resize=560:*",
     audience: "Beginners who want a straightforward way to start tracking calories.",
     access: "Free tier with an optional Premium plan",
     visual: ["Daily budget", "Logged meals", "Remaining"],
@@ -48,6 +54,7 @@ const foodTrackingApps = [
   },
   {
     id: "noom", name: "Noom", use: "Habit coaching", site: "https://www.noom.com/",
+    screenshot: "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1661388064-noom-1-1661388015.png?crop=1xw:1xh;0xw,0xh&resize=560:*",
     audience: "People who want lessons and coaching alongside a food diary.",
     access: "Paid program plans",
     visual: ["Food log", "Daily lesson", "Check-in"],
@@ -58,6 +65,7 @@ const foodTrackingApps = [
   },
   {
     id: "cronometer", name: "Cronometer", use: "Detailed nutrient tracking", site: "https://cronometer.com/",
+    screenshot: "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1736448586-ios-diary-dark-67801a31493fd.png?crop=0.487xw:0.637xh;0.255xw,0.187xh&resize=560:*",
     audience: "People who want to track vitamins and minerals alongside their macros.",
     access: "Free tier with an optional Gold plan",
     visual: ["Protein", "Vitamin C", "Iron"],
@@ -68,6 +76,7 @@ const foodTrackingApps = [
   },
   {
     id: "lifesum", name: "Lifesum", use: "Visual meal feedback", site: "https://lifesum.com/",
+    screenshot: "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1736532413-lifesum-678161add5794.png?crop=1xw:1xh;0xw,0xh&resize=560:*",
     audience: "People who want to see food and water patterns at a glance.",
     access: "Free tier with an optional Premium plan",
     visual: ["Meal summary", "Water log", "Daily targets"],
@@ -78,6 +87,7 @@ const foodTrackingApps = [
   },
   {
     id: "yazio", name: "Yazio", use: "Food logging with fasting tools", site: "https://www.yazio.com/en",
+    screenshot: "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1736532434-yazio-678161cb5f071.png?crop=1xw:1xh;0xw,0xh&resize=560:*",
     audience: "People who want to log meals and optionally keep track of eating windows.",
     access: "Free tier with an optional Pro plan",
     visual: ["Food diary", "Macros", "Eating window"],
@@ -88,6 +98,7 @@ const foodTrackingApps = [
   },
   {
     id: "simple", name: "Simple", use: "Meal and habit check-ins", site: "https://simple.life/",
+    screenshot: "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1736532456-simple-678161decafad.png?crop=1xw:1xh;0xw,0xh&resize=560:*",
     audience: "People who prefer quick check-ins and a lighter meal journal.",
     access: "Subscription options vary by offer",
     visual: ["Meal check-in", "Hydration", "Daily habits"],
